@@ -1,0 +1,66 @@
+Sand to Silicon 3D 1.0.0: test report
+=====================================
+Tested 2026-12-27 on a Linux build machine, not on a phone, and nothing was built or run in the real world.
+
+Not tested
+  - Tessel has not been built. No part has been made, bought or fitted; sizes, fits and prices are a design on paper.
+    The gas, vacuum and furnace numbers have not been measured on real equipment.
+  - No wafer has been processed. Every process number (times, temperatures, junction depths, sheet resistance,
+    thresholds) comes from textbook models: Deal-Grove oxidation, constant-source and Gaussian diffusion with intrinsic
+    diffusivities, the square-law transistor. Real values will differ and each step needs tuning with test wafers.
+  - Mote's mask layout is not drawn: the die size (5.9 mm) and dies per wafer (32) are estimates from cell widths.
+  - The app was not tried on a real phone. The .apk was built and its signatures checked, but not installed.
+
+Mote, the chip (chip/, the Amaranth HDL design)
+  - Random differential test: 200 random RV32E programs of 80 instructions (ALU, immediate, shifts, LUI/AUIPC, every
+    load and store width, every branch, JAL, JALR) run on the design in the Amaranth simulator with a model of a
+    23LC1024 SPI SRAM, and on the reference model (iss.py): 0 failures, about 21,800 instructions, registers and memory
+    identical at the end of every program.
+  - 5 demo programs (fibonacci, primes sieve, shift-add multiply, "Hello, Mote!" with a subroutine call, CRC-8):
+    identical results on the design and the reference model.
+  - Synthesis with Yosys to static CMOS gates: 1,781 gates (NAND, NOR, NOT, AOI3, OAI3) and 143 flip-flops, about
+    10,200 transistors. The gate netlist itself was simulated clock by clock (gatesim.py) on all 5 demo programs:
+    all identical to the reference model (crc8 alone is 233,430 clocks).
+  - Clocks per instruction measured on the design: ADD 628, ADDI 496, SLLI by 12 602, LW 628, SB 576, BEQ taken 494,
+    JAL 378, LUI 426 (about 1,900 instructions per second at 1 MHz).
+
+Machine data (build/machine.py)
+  - 18 modules, 252 parts, 190 bill-of-materials lines, 89 steps. Every part is fitted in exactly one step (checked
+    when the data is built); every part and screw in a step exists in the bill of materials.
+  - The shopping list from the app (.txt and .csv) and SHOPPING-LIST.txt are the same list; the CSV lines add up to
+    the stated total (about AUD 82,000).
+
+Process data (build/process.py)
+  - 41 steps, 9 masks. The cross-section of one CMOS inverter is computed after every step (oxide grown and silicon
+    consumed by Deal-Grove, films, resist, etch, lift-off, dopants). Model results: p-well 3.9 um, p+ 1.2 um, n+ 0.9 um,
+    gate oxide 70 nm, masking oxide about 0.6 um.
+
+The app (tools/uitest.js, headless Chromium, software WebGL), on the release .html
+  With 3D: ALL 38 CHECKS PASSED. Without 3D (WebGL switched off): ALL 38 CHECKS PASSED.
+  - Build page lists 18 modules and 89 steps; every step opened, its 3D view drawn with every part of the step visible
+    (or the "3D could not start" note without 3D), then ticked; the rest of the machine shows faintly around a module
+    step.
+  - Machine: drawn, all 252 parts visible with every module on, exploded view, find a part.
+  - Every one of the 252 part pages opens with its 3D close-up. Search works.
+  - Shopping list: saved through the Android bridge as .txt and .csv; totals match.
+  - Every process step draws its cross-section and legend; six steps checked in 3D.
+  - Chip page: every demo program runs in the page's own RV32E model and matches the result of the chip design's
+    simulation (same instruction counts); "Hello, Mote!" appears. The page's clock count for each instruction class
+    equals the clocks measured on the design.
+  - Lab: all seven calculators; 53 min of wet oxidation at 1100 C gives about 600 nm; the yield calculator counts the
+    same 32 dies as the chip build; thresholds come out near +1.0 V (n-channel) and -1.4 V (p-channel).
+  - Safety and Settings pages, dark look, wide screen. No page errors.
+  - Screenshots were looked at: the machine, steps, parts, process cross-sections (2D and 3D), chip, Lab.
+
+Android app (.apk)
+  Package app.sandtosilicon.tessel, version 1.0.0 (code 1), label "Sand to Silicon 3D", its own icon and a new signing
+  key, so it installs beside your other apps. APK signature schemes v1 and v2 verified. Built on the BitScribe Learn
+  shell; only the web page, the label and the icons differ from it. The page inside is byte for byte the .html.
+
+Debian package (.deb)
+  Unpacked and installed with dpkg: "sand-to-silicon --version" printed "Sand to Silicon 3D 1.0.0", the page in
+  /usr/share/sand-to-silicon was byte for byte the .html, and it removed cleanly. (This build machine lacks xdg-utils,
+  the package's one dependency; "sudo apt install ./sand-to-silicon_1.0.0_all.deb" installs it for you.)
+
+Rebuild
+  Building again from the source archive (with three.js added) gives a byte-identical .html and text files.

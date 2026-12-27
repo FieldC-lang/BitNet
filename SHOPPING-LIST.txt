@@ -1,0 +1,583 @@
+Tessel desk chip printer: shopping list (Sand to Silicon 3D 1.0.0)
+Prices are rough estimates in Australian dollars, new. Used vacuum parts, stages and the RF generator can cost far less.
+
+== Buy ==
+   1 x Turbomolecular pump, 60 to 80 L/s, DN 63 or KF40 inlet, integrated controller
+       e.g. Pfeiffer HiPace 80 class; must accept corrosive-gas purge
+       about AUD 7,500 each, AUD 7,500
+   1 x RF generator 13.56 MHz, 300 W
+       compact, RS-232 control (the matching network is a separate line) (used units are much cheaper)
+       about AUD 6,500 each, AUD 6,500
+   1 x Precision XY stage, 150 x 100 mm
+       crossed roller, closed-loop stepper, 0.1 um optical linear encoders (precision stage maker; used stages are common)
+       about AUD 4,800 each, AUD 4,800
+   5 x Mass flow controller, 0 to 1 L/min
+       digital (RS-485 or I2C), calibrated per gas, e.g. Sensirion SFC5500 or Alicat class (flow instrument supplier)
+       about AUD 950 each, AUD 4,750
+   1 x Dry scroll pump, about 3 m3/h
+       oil-free, gas ballast, e.g. Agilent IDP-3 class, about 340 x 160 x 230 mm
+       about AUD 4,200 each, AUD 4,200
+   1 x DLP light engine, 405 nm, 1920 x 1080
+       near-UV DLP (e.g. TI DLP6500 class, 7.56 um mirrors) with LED, focused to infinity (DLP light engine maker)
+       about AUD 3,200 each, AUD 3,200
+   1 x Automatic matching network
+       13.56 MHz, 300 W
+       about AUD 2,400 each, AUD 2,400
+   1 x Capacitance manometer 1 Torr
+       process pressure
+       about AUD 1,600 each, AUD 1,600
+   3 x Lecture bottle regulator
+       stainless, outlet 0 to 3 bar, for CGA 170/180 (specialty gas supplier)
+       about AUD 520 each, AUD 1,560
+   8 x PFA solenoid valve, 2-way
+       normally closed, 24 V, chemical service
+       about AUD 190 each, AUD 1,520
+   1 x Microscope objective 5x, NA 0.14, infinity corrected
+       long working distance, plan apochromat (Mitutoyo M Plan Apo 5x class)
+       about AUD 1,400 each, AUD 1,400
+  30 x 1/4" VCR gland, nut and nickel gasket
+       316L, for gas lines (fasteners)
+       about AUD 45 each, AUD 1,350
+   5 x Gas shut-off valve, normally closed
+       24 V DC solenoid, 316L, VCR 1/4", closes when unpowered (process valve supplier)
+       about AUD 260 each, AUD 1,300
+   2 x Angle valve KF40, electro-pneumatic or motorised
+       closes on power loss
+       about AUD 650 each, AUD 1,300
+   1 x Combination gauge (Pirani + cold cathode)
+       1e-8 to 1000 mbar, KF25 or KF16, analogue out
+       about AUD 1,300 each, AUD 1,300
+   1 x Focus stage, 25 mm + piezo 100 um
+       for the objective
+       about AUD 1,200 each, AUD 1,200
+   3 x Lecture bottle, 0.44 L
+       stainless, CGA 170/180 outlet, filled by a specialty gas supplier (about 60 L of gas) (specialty gas supplier)
+       about AUD 320 each, AUD 960
+   5 x Point-of-use gas filter, 0.003 um
+       all-metal, 1/4" VCR
+       about AUD 180 each, AUD 900
+   1 x Butterfly throttle valve KF40
+       stepper driven, for plasma pressure control
+       about AUD 900 each, AUD 900
+   5 x Syringe pump, stepper, 10 mL glass syringe
+       with 3-way valve, PTFE line
+       about AUD 160 each, AUD 800
+   2 x Two-stage regulator for 2 L cylinder
+       brass or stainless, outlet 0 to 3 bar, high-pressure and outlet gauges (gas supplier)
+       about AUD 380 each, AUD 760
+   2 x Closed-loop stepper NEMA 17 with 40:1 strain-wave gearbox
+       for the shoulder and elbow
+       about AUD 380 each, AUD 760
+   1 x Rotation stage, +-5 degrees
+       with micrometer drive and stepper
+       about AUD 650 each, AUD 650
+   1 x Quartz crystal thickness monitor
+       sensor head, crystals and an oscillator board
+       about AUD 650 each, AUD 650
+   1 x Quartz process tube 60 mm ID x 340 mm
+       fused quartz, closed top with gas inlet, flanged bottom (quartz glassblower)
+       about AUD 650 each, AUD 650
+   5 x Pressure transducer 0 to 250 bar
+       4-20 mA, 316L
+       about AUD 120 each, AUD 600
+   7 x Chemical cartridge, 1 L
+       HDPE or PFA bottle rated 0.5 bar, dip-tube cap with drip-free quick couplings (gas in, liquid out) (lab supplier)
+       about AUD 85 each, AUD 595
+   1 x Evaporation transformer 230 V to 6 V, 160 A, 1 kVA
+       toroidal, with SCR phase controller
+       about AUD 520 each, AUD 520
+   1 x XY stage, 50 mm travel
+       stepper lead screw, crossed roller, 2 um repeatability
+       about AUD 520 each, AUD 520
+   2 x Gas cylinder 2 L, 200 bar, aluminium
+       2 L water capacity, valve outlet per AS 2473 for the gas; rent or buy filled from a gas supplier (about 400 L of gas) (gas supplier)
+       about AUD 240 each, AUD 480
+   5 x Excess-flow valve, 1/4"
+       closes if a line breaks (flow above 2 standard L/min)
+       about AUD 95 each, AUD 475
+   1 x HF gas sensor
+       electrochemical, 0 to 10 ppm
+       about AUD 420 each, AUD 420
+   1 x Monochrome camera, 5 MP USB3
+       global shutter
+       about AUD 420 each, AUD 420
+   1 x Quartz boat, 4 x 2 inch
+       fused quartz, horizontal slots 10 mm apart, with heat shields (quartz glassblower)
+       about AUD 420 each, AUD 420
+  18 x 1/4" compression fitting
+       316 stainless, two-ferrule (fasteners)
+       about AUD 22 each, AUD 396
+   1 x Four-point probe head
+       tungsten carbide tips, 1 mm spacing
+       about AUD 380 each, AUD 380
+   1 x Evaporation feedthrough, 2 x 150 A
+       copper, water-free (short duty)
+       about AUD 380 each, AUD 380
+   1 x Thermocouple, Type S, alumina sheath
+       for the process temperature at the boat
+       about AUD 380 each, AUD 380
+  12 x Gas line, 1/4" 316L electropolished tube
+       per metre, bent by hand bender
+       about AUD 28 each, AUD 336
+   1 x Safety relay
+       dual-channel E-stop and door, 3 NO safety outputs, PLe (e.g. Pilz PNOZ class)
+       about AUD 320 each, AUD 320
+   1 x Dichroic beam splitter cube, 25 mm
+       reflects below 450 nm, passes red
+       about AUD 320 each, AUD 320
+   1 x Tube lens f = 200 mm
+       achromat, 25 mm, mounted
+       about AUD 280 each, AUD 280
+   1 x Boat elevator, 180 mm
+       lead-screw stage with stepper, ceramic pedestal
+       about AUD 280 each, AUD 280
+   1 x HEPA filter H14, 700 x 520 x 40 mm
+       mini-pleat, gel seal
+       about AUD 260 each, AUD 260
+   8 x KF40 centring ring + clamp
+       stainless, Viton O-ring (fasteners)
+       about AUD 32 each, AUD 256
+   1 x Foreline valve KF16
+       normally closed solenoid
+       about AUD 240 each, AUD 240
+   1 x Spin motor, sealed
+       brushless, 0 to 3000 rpm, PTFE shaft seal
+       about AUD 240 each, AUD 240
+   1 x Raspberry Pi 5, 8 GB, with NVMe SSD
+       in a DIN rail case with fan
+       about AUD 230 each, AUD 230
+   1 x Silicon wafers, 2 inch, n-type (100), 1-10 ohm cm, prime, pack of 25
+       single side polished, 280 um (wafer supplier)
+       about AUD 220 each, AUD 220
+   1 x Spin motor, brushless, 0 to 8000 rpm, with encoder
+       ODrive-class controller, 24 V
+       about AUD 220 each, AUD 220
+   1 x Insulation, ceramic fibre board
+       vacuum-formed alumina-silica, 1400 C grade, split cylinder
+       about AUD 220 each, AUD 220
+   1 x Oxygen depletion sensor
+       electrochemical, 0 to 25 % O2, alarm at 19.5 %
+       about AUD 210 each, AUD 210
+   1 x Drain diverter valve, 3-way
+       PFA, motorised
+       about AUD 210 each, AUD 210
+   1 x Safety door switch, coded
+       RFID-coded interlock, 2 NC channels, PLe (e.g. Schmersal RSS 36 class)
+       about AUD 190 each, AUD 190
+   2 x Waste bottle, 3 L
+       HDPE safety can with vented cap and level sensor (lab supplier)
+       about AUD 95 each, AUD 190
+   1 x Motion controller board, 8 axes
+       BTT Octopus Pro class running Klipper, TMC5160 drivers
+       about AUD 190 each, AUD 190
+   1 x Over-temperature limit controller
+       independent, Type K input, latching, DIN 48 x 48
+       about AUD 180 each, AUD 180
+   1 x KF40 tee manifold
+       304 stainless, three KF40 ports and one KF16 gauge port
+       about AUD 180 each, AUD 180
+   2 x Lid lift actuator
+       24 V linear actuator 100 mm with hinge
+       about AUD 90 each, AUD 180
+   2 x EC fan 175 mm, 24 V
+       quiet, PWM speed
+       about AUD 85 each, AUD 170
+   1 x Hydrogen sensor
+       catalytic or MEMS, 0 to 100 % LEL
+       about AUD 160 each, AUD 160
+   1 x Pump purge kit
+       N2 restrictor and valve for the scroll and turbo purge ports
+       about AUD 160 each, AUD 160
+   1 x Ball screw 12 mm lead 4, 250 mm, with 2 linear rails
+       C7, with NEMA 17 closed-loop stepper
+       about AUD 160 each, AUD 160
+   1 x Wafer cassette, 2 inch, 10 slots
+       PFA, with H-bar (wafer supplier)
+       about AUD 160 each, AUD 160
+   1 x Diamond scribe head
+       solenoid-loaded diamond tip
+       about AUD 160 each, AUD 160
+   1 x Power supply 24 V 600 W
+       DIN or chassis, PFC
+       about AUD 150 each, AUD 150
+   1 x Wiring kit
+       mains and low-voltage wire, terminals, labels
+       about AUD 150 each, AUD 150
+   1 x Water cartridge, 2 L
+       PFA bottle with 0.2 um capsule filter, dip-tube cap (lab supplier)
+       about AUD 140 each, AUD 140
+   2 x Contactor 25 A, 24 V DC coil
+       with auxiliary contact
+       about AUD 70 each, AUD 140
+   1 x Inline duct fan 100 mm, EC
+       160 m3/h, speed control
+       about AUD 140 each, AUD 140
+   1 x Wrist motor, NEMA 11 with 10:1 gearbox
+       closed loop
+       about AUD 140 each, AUD 140
+   1 x USB camera with 2x lens
+       5 MP, ring light
+       about AUD 140 each, AUD 140
+   4 x Viton O-ring set
+       metric, assorted (fasteners)
+       about AUD 35 each, AUD 140
+   7 x KF16 centring ring + clamp
+       stainless, Viton O-ring (fasteners)
+       about AUD 18 each, AUD 126
+   1 x Low-pressure N2 regulator 0 to 0.5 bar
+       with relief valve set at 0.5 bar
+       about AUD 120 each, AUD 120
+   1 x Shutter, rotary solenoid
+       stainless flag
+       about AUD 120 each, AUD 120
+   2 x Thermocouple, Type K, Inconel sheath
+       for the control loop and the limiter (two)
+       about AUD 60 each, AUD 120
+   1 x 7 inch touchscreen for Raspberry Pi
+       DSI, 800 x 480, capacitive
+       about AUD 110 each, AUD 110
+   1 x Power supply 48 V 320 W
+       for the stage and arm drives
+       about AUD 110 each, AUD 110
+   1 x Vent valve, 1/8"
+       normally closed, N2 vent
+       about AUD 110 each, AUD 110
+   9 x PTFE tape and PFA tube 6 mm
+       per metre (fasteners)
+       about AUD 12 each, AUD 108
+  10 x Cylinder strap with buckle
+       nylon webbing 25 mm, flame-retardant
+       about AUD 9 each, AUD 90
+   1 x Flex cable and slip-ring set
+       12 circuit
+       about AUD 90 each, AUD 90
+   1 x Aluminium wire 99.999 %
+       1 mm, 10 g
+       about AUD 90 each, AUD 90
+   4 x Vibration isolator, 50 mm
+       sorbothane hemisphere, 25 kg each, M6 stud
+       about AUD 18 each, AUD 72
+   1 x Differential pressure sensor
+       0 to 50 Pa, deck to room
+       about AUD 70 each, AUD 70
+   1 x Lift pins and actuator
+       3 ceramic pins, micro linear actuator
+       about AUD 70 each, AUD 70
+  28 x Corner bracket 3030 cast
+       with M6 screws and T-nuts (fasteners)
+       about AUD 3 each, AUD 70
+   5 x Amber bottle, 100 mL
+       with septum cap for the syringe pumps
+       about AUD 12 each, AUD 60
+   1 x EMI filter 16 A
+       chassis mount
+       about AUD 60 each, AUD 60
+   1 x Flexible bellows KF16, 500 mm
+       304 stainless
+       about AUD 60 each, AUD 60
+   1 x Differential pressure switch
+       20 to 300 Pa, for exhaust flow
+       about AUD 60 each, AUD 60
+   1 x Vacuum pump, mini diaphragm
+       for the chuck, -70 kPa
+       about AUD 60 each, AUD 60
+   1 x Red alignment LED, 630 nm
+       coaxial, through the beam splitter
+       about AUD 60 each, AUD 60
+   1 x RCBO 10 A, 30 mA
+       DIN rail, type A
+       about AUD 55 each, AUD 55
+   2 x Drawer slide, 400 mm, full extension
+       ball-bearing, 45 kg pair rating
+       about AUD 24 each, AUD 48
+   1 x Emergency stop button, 40 mm
+       mushroom, twist release, 2 NC contacts, yellow housing
+       about AUD 45 each, AUD 45
+   1 x Solid state relay 40 A, zero cross
+       on heatsink
+       about AUD 45 each, AUD 45
+   1 x Flexible duct 100 mm, 3 m, with window adapter
+       aluminium foil duct, clamps
+       about AUD 45 each, AUD 45
+   1 x Through-beam sensor pair
+       infrared, 12 mm
+       about AUD 40 each, AUD 40
+   1 x N2 blow-off nozzle
+       with 0.01 um filter
+       about AUD 40 each, AUD 40
+ 212 x M4 x 10 socket cap screw
+       A2 stainless (fasteners)
+       about AUD 0 each, AUD 38
+ 104 x T-nut M6 for 3030 slot 8
+       zinc-plated steel, spring ball (fasteners)
+       about AUD 0 each, AUD 36
+   4 x Levelling foot M12, 80 mm pad
+       zinc-plated steel stud, rubber pad, 300 kg rated
+       about AUD 9 each, AUD 36
+   2 x Gas strut 150 N, 250 mm
+       with ball ends
+       about AUD 18 each, AUD 36
+   1 x Mains inlet, IEC C20 16 A, with switch and fuse
+       panel mount, 230 V
+       about AUD 35 each, AUD 35
+ 124 x M6 x 12 button head screw
+       A2 stainless (fasteners)
+       about AUD 0 each, AUD 31
+   1 x Bellows cover
+       PU, 110 mm
+       about AUD 30 each, AUD 30
+   1 x Key switch, 2 position
+       maintained, NO + NC
+       about AUD 28 each, AUD 28
+   1 x Fan 120 mm, 24 V, filtered
+       with filter grille
+       about AUD 25 each, AUD 25
+   1 x Back-draft damper and 100 mm spigot
+       galvanised
+       about AUD 25 each, AUD 25
+   1 x Amber LED strip, 590 nm
+       no light below 500 nm, 24 V, 1 m
+       about AUD 25 each, AUD 25
+ 124 x M5 x 10 button head screw
+       A2 stainless, ISO 7380 (fasteners)
+       about AUD 0 each, AUD 25
+  74 x T-nut M5 for 3030 slot 8
+       zinc-plated steel, spring ball (fasteners)
+       about AUD 0 each, AUD 22
+   1 x Wire ferrule kit
+       0.5 to 6 mm2 (fasteners)
+       about AUD 20 each, AUD 20
+   2 x Hinge for 3030 extrusion, with detent
+       die-cast zinc, M6
+       about AUD 8 each, AUD 16
+ 105 x M3 x 8 socket cap screw
+       A2 stainless, ISO 4762 (fasteners)
+       about AUD 0 each, AUD 16
+   1 x Leak float switch
+       polypropylene, NC
+       about AUD 15 each, AUD 15
+   1 x Prefilter G4
+       cut to size
+       about AUD 15 each, AUD 15
+   1 x Tungsten boat
+       alumina-coated, for aluminium
+       about AUD 15 each, AUD 15
+   1 x Shell cooling fan
+       60 mm, 24 V
+       about AUD 15 each, AUD 15
+   1 x Door handle, 120 mm
+       anodised aluminium bow handle
+       about AUD 12 each, AUD 12
+   6 x DIN rail end stop
+       35 mm rail (fasteners)
+       about AUD 2 each, AUD 9
+ 110 x Cable tie, UV-stable
+       200 mm (fasteners)
+       about AUD 0 each, AUD 6
+   6 x M4 heat-set insert
+       brass, for printed parts (fasteners)
+       about AUD 0 each, AUD 1
+
+== Cut to size ==
+   7 x Aluminium extrusion 3030, 740 mm
+       3030 slot 8, cut square, both ends tapped M8 (extrusion supplier)
+       about AUD 30 each, AUD 210
+   7 x Aluminium extrusion 3030, 560 mm
+       3030 slot 8, cut square, both ends tapped M8 (extrusion supplier)
+       about AUD 24 each, AUD 168
+   4 x Aluminium extrusion 3030, 790 mm
+       3030 slot 8, cut square, both ends tapped M8 (extrusion supplier)
+       about AUD 32 each, AUD 128
+   1 x Furnace stand
+       aluminium extrusion 2020 frame with top plate
+       about AUD 70 each, AUD 70
+
+== Machine ==
+   1 x Evaporation chamber
+       304 stainless, 160 mm bore x 200 mm, KF40 pump port, CF viewport, feedthrough ports (vacuum fabricator)
+       about AUD 1,900 each, AUD 1,900
+   1 x Plasma chamber body
+       304 stainless, 160 mm bore x 100 mm, KF40 pump port, two KF16 ports, viewport (vacuum fabricator)
+       about AUD 1,400 each, AUD 1,400
+   1 x Evaporation chamber lid
+       stainless, Viton seal, with flip holder feedthrough
+       about AUD 450 each, AUD 450
+   1 x Deck plate 740 x 560 x 10 mm
+       5083 cast aluminium tooling plate, cut-outs and tapped holes per the drawing (plate cutter or CNC shop)
+       about AUD 420 each, AUD 420
+   1 x Plasma chamber lid
+       stainless, with showerhead gas inlet and Viton seal (vacuum fabricator)
+       about AUD 420 each, AUD 420
+   1 x Wafer flip holder
+       stainless ring holder on a rotary feedthrough with stepper
+       about AUD 420 each, AUD 420
+   1 x Arm base housing
+       machined 6082 aluminium, 110 mm diameter, bellows seal (CNC shop)
+       about AUD 380 each, AUD 380
+   1 x RF platen 76 mm
+       aluminium, alumina insulator, RF feedthrough
+       about AUD 380 each, AUD 380
+   2 x Arm link, 190 mm
+       machined 6082 aluminium, bearings pressed in (CNC shop)
+       about AUD 160 each, AUD 320
+   1 x Optics column bridge
+       machined aluminium, black anodised
+       about AUD 240 each, AUD 240
+   1 x Tube bottom flange
+       stainless, air-cooled, Viton seal, exhaust port
+       about AUD 240 each, AUD 240
+   1 x End effector fork for 2 inch wafers
+       machined PEEK, three edge-grip pads, wafer-present sensor (CNC shop (PEEK))
+       about AUD 220 each, AUD 220
+   1 x Litho vacuum chuck, 2 inch
+       lapped flat to 1 um
+       about AUD 180 each, AUD 180
+   1 x Edge-grip chuck, 2 inch
+       PFA pins on a PEEK spider
+       about AUD 160 each, AUD 160
+   1 x Probe bridge
+       machined aluminium bridge with Z lift
+       about AUD 160 each, AUD 160
+   1 x Litho base plate
+       20 mm cast aluminium, 240 x 240 mm, on four isolators
+       about AUD 160 each, AUD 160
+   1 x Valve manifold block
+       PP block for 8 valves
+       about AUD 120 each, AUD 120
+   1 x Probe chuck, 2 inch
+       gold-plated aluminium, vacuum grooves
+       about AUD 120 each, AUD 120
+   1 x Vacuum chuck, 40 mm
+       PEEK, O-ring seal
+       about AUD 90 each, AUD 90
+   1 x Syringe warm block
+       aluminium block with heater, holds 5 syringes at 22 C
+       about AUD 90 each, AUD 90
+   1 x Nozzle swing arm
+       PEEK, 8 lines
+       about AUD 90 each, AUD 90
+   1 x Probe station base
+       8 mm aluminium
+       about AUD 80 each, AUD 80
+   1 x Load port base
+       6 mm aluminium plate with kinematic pins
+       about AUD 70 each, AUD 70
+   1 x Coater base plate
+       6 mm aluminium
+       about AUD 60 each, AUD 60
+
+== Print ==
+  10 x V-block cylinder cradle
+       printed PETG, with strap slots
+       about AUD 4 each, AUD 40
+   1 x Control pod housing
+       printed PETG, 3 mm walls
+       about AUD 6 each, AUD 6
+
+== Sheet metal or plastic ==
+   1 x Gas cabinet shell
+       1.2 mm powder-coated steel box 270 x 560 x 260 mm, welded seams, exhaust spigot DN75 at the back top, louvre at the bottom (sheet metal shop)
+       about AUD 380 each, AUD 380
+   1 x Furnace shell
+       stainless 160 mm x 260 mm, double wall with cooling air gap
+       about AUD 280 each, AUD 280
+   6 x Panel, aluminium composite 3 mm, black
+       cut to size, edges deburred, with 8 slots for M5 T-nut mounting (sign or panel shop)
+       about AUD 45 each, AUD 270
+   1 x Front door, polycarbonate 6 mm amber
+       UV and blue blocking (no light below 500 nm), 740 x 490 mm, drilled for hinges and handle (plastics fabricator (amber "yellow-light" PC))
+       about AUD 260 each, AUD 260
+   1 x Gas cabinet door
+       1.2 mm steel, louvred bottom, cam lock with key, gas hazard labels (sheet metal shop)
+       about AUD 140 each, AUD 140
+   1 x Fan filter housing
+       1 mm aluminium, 740 x 560 x 50 mm, with two fan rings
+       about AUD 120 each, AUD 120
+   1 x Rear exhaust plenum
+       1 mm aluminium duct 150 x 40 mm along the back wall, with branch spigots
+       about AUD 90 each, AUD 90
+   1 x Light shield
+       black anodised aluminium box with bellows
+       about AUD 80 each, AUD 80
+   1 x Electronics bay door
+       2 mm aluminium, vented, lock
+       about AUD 70 each, AUD 70
+   1 x Drawer front
+       3 mm aluminium, powder coated, with handle and hazard labels
+       about AUD 60 each, AUD 60
+   1 x Diffuser plate
+       perforated aluminium 1 mm, 30 % open
+       about AUD 50 each, AUD 50
+   1 x Load port cover
+       amber polycarbonate 3 mm, hinged, with interlock
+       about AUD 45 each, AUD 45
+   1 x Hotplate lid with exhaust
+       stainless, on servo hinge
+       about AUD 40 each, AUD 40
+   1 x Lecture bottle shelf
+       3 mm aluminium, bent, with three cradles
+       about AUD 35 each, AUD 35
+   1 x DIN rail backplate
+       2 mm aluminium, 200 x 250 mm, with two 35 mm rails
+       about AUD 30 each, AUD 30
+   1 x Chamber liners
+       stainless foil, replaceable
+       about AUD 30 each, AUD 30
+
+== Make ==
+   1 x Film reflectometer
+       white LED, bifurcated fibre and a micro-spectrometer (e.g. Hamamatsu C12880 class)
+       about AUD 420 each, AUD 420
+   1 x Bubbler with heater
+       quartz bubbler 100 mL DI water at 95 C, heated jacket, level sensor
+       about AUD 320 each, AUD 320
+   1 x Ultrasonic bath, heated, 250 mL
+       PFA beaker in a 40 kHz transducer housing with 100 W heater and lid
+       about AUD 260 each, AUD 260
+   1 x Hotplate 100 x 100 mm, to 300 C
+       aluminium plate, 400 W cartridge heaters, PT100, PID
+       about AUD 180 each, AUD 180
+   1 x Probe card for Mote
+       PCB with 12 spring probes at the pad positions, from the design files
+       about AUD 180 each, AUD 180
+   1 x Drawer tray with sump
+       welded polypropylene 5 mm, 240 x 310 x 220 mm, 4 L sump (plastics fabricator)
+       about AUD 160 each, AUD 160
+   1 x Tester board
+       RP2040 that pretends to be the SRAM, plus a small source-measure unit for transistor curves; from the design files
+       about AUD 160 each, AUD 160
+   1 x Heater coil, Kanthal A1, 1.5 kW
+       wound on an alumina muffle tube 90 mm
+       about AUD 160 each, AUD 160
+   1 x Safety and sensor I/O board
+       RP2040, 16 opto inputs, 8 relay outputs, 8 x 4-20 mA inputs; printed circuit board from the design files
+       about AUD 140 each, AUD 140
+   1 x Process bowl, 160 mm
+       PFA-lined
+       about AUD 140 each, AUD 140
+   1 x Cold box for resists, 4 to 8 C
+       Peltier module 60 W, foam-insulated box 80 x 130 x 160 mm, fan, thermistor
+       about AUD 120 each, AUD 120
+   1 x Scrubber cartridge
+       PP canister 120 x 220 mm filled with activated alumina and soda lime, replaceable, colour-change indicator
+       about AUD 110 each, AUD 110
+   1 x Wet cell tray
+       welded PP, 190 x 170 x 40 mm, drain to diverter
+       about AUD 90 each, AUD 90
+   1 x Endpoint laser
+       650 nm laser diode and photodiode through the viewport
+       about AUD 80 each, AUD 80
+   1 x Catch bowl, 140 mm
+       polypropylene, drain and exhaust ports
+       about AUD 70 each, AUD 70
+   1 x Wet cell lid
+       PP with viewport, servo hinge, exhaust port
+       about AUD 60 each, AUD 60
+   1 x Coater lid, motorised
+       PP disc on a printed hinge arm with servo
+       about AUD 50 each, AUD 50
+   1 x Dispense nozzle arm
+       servo swing arm, 5 PTFE nozzles
+       about AUD 40 each, AUD 40
+
+Estimated total: AUD 82,156
