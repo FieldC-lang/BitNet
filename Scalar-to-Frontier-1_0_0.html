@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24368c">
+<title>Scalar to Frontier</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2324368c'/%3E%3Cstop offset='1' stop-color='%230a0e22'/%3E%3C/linearGradient%3E%3CclipPath id='c'%3E%3Crect width='512' height='512' rx='112'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url%28%23c%29'%3E%3Crect width='512' height='512' fill='url%28%23g%29'/%3E%3Ccircle cx='90' cy='90' r='4' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='150' cy='60' r='3' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='420' cy='80' r='4' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='380' cy='150' r='3' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='70' cy='200' r='3' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='460' cy='230' r='3' fill='%23ffffff' opacity='0.8'/%3E%3Cpath d='M40 470 L256 120 L472 470 Z' fill='%234660a8'/%3E%3Cpath d='M256 120 L472 470 L300 470 Z' fill='%232e4280'/%3E%3Cpath d='M256 120 L300 192 L275 182 L256 200 L236 180 L214 190 Z' fill='%23ecf2fc'/%3E%3Cpolyline points='256.0,430.0 280.0,425.2 302.6,420.3 323.2,415.5 341.1,410.7 356.1,405.8 367.8,401.0 375.9,396.2 380.4,391.3 381.2,386.5 378.4,381.7 372.3,376.8 363.1,372.0 351.3,367.2 337.3,362.3 321.5,357.5 304.5,352.7 286.8,347.8 269.1,343.0 251.7,338.2 235.3,333.3 220.1,328.5 206.8,323.7 195.4,318.8 186.3,314.0 179.7,309.2 175.6,304.3 174.1,299.5 175.0,294.7 178.1,289.8 183.3,285.0 190.4,280.2 198.9,275.3 208.5,270.5 218.9,265.7 229.7,260.8 240.5,256.0 251.0,251.2 260.8,246.3 269.8,241.5 277.6,236.7 284.1,231.8 289.1,227.0 292.7,222.2 294.8,217.3 295.4,212.5 294.6,207.7 292.7,202.8 289.8,198.0 286.1,193.2 281.7,188.3 277.1,183.5 272.4,178.7 267.8,173.8 263.5,169.0 259.8,164.2 256.7,159.3 254.3,154.5 252.8,149.7 252.1,144.8 252.2,140.0' fill='none' stroke='%23fcc419' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='256.0' cy='430.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Ccircle cx='363.1' cy='372.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Ccircle cx='186.3' cy='314.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Ccircle cx='240.5' cy='256.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Ccircle cx='289.8' cy='198.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Ccircle cx='252.2' cy='140.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Cpath d='M256 140 L256 52' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M259 54 L318 72 L259 92 Z' fill='%23ff6b6b'/%3E%3C/g%3E%3C/svg%3E">
+<style>:root{--accent:#3b5bdb;--gold:#f59f00;--bg:#f3f5fa;--card:#ffffff;--ink:#1b1f2a;--dim:#5c6475;--line:#e1e5ee;--sel:#e7ecff;--ok:#2b8a3e;--okbg:#e6f4ea;--bad:#c92a2a;--badbg:#fdecec;--shadow:0 1px 2px rgba(20,30,60,.05),0 8px 22px rgba(20,30,60,.07)}
+[data-theme=dark]{--accent:#91a7ff;--gold:#fcc419;--bg:#0e121b;--card:#171c28;--ink:#e8ebf2;--dim:#a0a8b8;--line:#2a3142;--sel:#22305a;--ok:#69db7c;--okbg:#1a3324;--bad:#ff8787;--badbg:#3b1d1f;--shadow:none}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--accent)}mark{background:#ffe066;color:#111;border-radius:3px;padding:0 1px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.4em;flex-wrap:wrap;padding:.4em .7em;background:var(--card);border-bottom:1px solid var(--line)}
+#logo{display:flex;align-items:center;gap:.45em;border:0;background:none;font-weight:800;font-size:1.02em;cursor:pointer;padding:.2em;letter-spacing:.01em}
+#logo img{width:30px;height:30px;border-radius:8px}
+#tabs{display:flex;gap:.15em;flex:1 1 100%;order:3;min-width:0;overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}
+#tabs button{border:0;background:none;padding:.42em .62em;font-size:.95em;border-radius:999px;font-weight:650;color:var(--dim);cursor:pointer;white-space:nowrap}
+#tabs button.on{background:var(--sel);color:var(--accent)}
+.stats{display:flex;align-items:center;gap:.5em;margin-left:auto;font-weight:700;font-size:.9em}
+.ptrack{width:70px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}#prog{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));width:0;transition:width .4s}
+.icon{border:1px solid var(--line);background:var(--card);border-radius:10px;width:34px;height:34px;cursor:pointer}
+@media(min-width:760px){#tabs{flex:1 1 auto;order:0}}
+main{max-width:920px;margin:0 auto;padding:.9em .8em 4em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1em 1.1em;margin:.8em 0;box-shadow:var(--shadow)}
+h1{font-size:1.35em;margin:.1em 0 .3em;line-height:1.25}h2{font-size:1.15em;margin:.2em 0 .5em}h3{font-size:1.02em;margin:.4em 0}
+.sec{margin:1.4em 0 .2em}.sm{font-size:.88em;color:var(--dim)}
+.hero{display:flex;gap:1em;align-items:center;background:linear-gradient(135deg,rgba(59,91,219,.12),rgba(245,159,0,.12));border:1px solid var(--line);border-radius:18px;padding:1em}
+.hero p{margin:.3em 0}.hl{flex:0 0 auto}.hr{flex:1;min-width:0}
+.ring .rbg{fill:none;stroke:rgba(100,116,150,.22);stroke-width:9}.ring .rfg{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dasharray .5s}.ring text{font-weight:800;font-size:20px;fill:var(--ink)}
+.next{display:flex;justify-content:space-between;gap:.6em;width:100%;text-align:left;margin-top:.5em;border:0;border-radius:12px;padding:.6em .8em;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}.next span{opacity:.8;font-weight:500;white-space:nowrap}
+[data-theme=dark] .next{color:#0e121b}.win{font-weight:700;color:var(--ok)}
+.tools{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;margin:.9em 0 .4em}
+#q{flex:1 1 220px;padding:.55em .8em;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg button{border:0;background:var(--card);padding:.5em .8em;cursor:pointer;color:var(--dim);font-weight:600}.seg button.on{background:var(--sel);color:var(--accent)}
+.lnk{border:0;background:none;color:var(--accent);font-weight:650;cursor:pointer}
+.stages{list-style:none;padding:0;margin:0}
+.stage{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;margin:.55em 0;box-shadow:var(--shadow);overflow:hidden}
+.stage.full{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,var(--card)),var(--card))}
+.shead{display:flex;align-items:center;gap:.7em;width:100%;border:0;background:none;padding:.75em .9em;cursor:pointer;text-align:left}
+.num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--c);color:#111;font-weight:800;display:grid;place-items:center;font-size:.9em}
+.st{flex:1;min-width:0;display:flex;flex-direction:column;gap:.3em}.bar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--c);transition:width .4s}
+.cnt{font-weight:700;color:var(--dim);font-size:.9em;white-space:nowrap}.chev{transition:transform .2s;color:var(--dim);font-size:1.3em}.stage.open .chev{transform:rotate(90deg)}
+.sbody{padding:0 .9em .9em}.intro{color:var(--dim);margin:.1em 0 .6em}
+.items{list-style:none;padding:0;margin:0}.item{border-top:1px solid var(--line);scroll-margin-top:120px}.stage{scroll-margin-top:110px}.item:first-child{border-top:0}
+.irow{display:flex;align-items:center;gap:.55em}
+.chk{position:relative;flex:0 0 auto;width:28px;height:28px;cursor:pointer}.chk input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chk span{pointer-events:none;position:absolute;inset:2px;border:2px solid var(--dim);border-radius:8px;transition:.15s}.chk input:checked+span{background:var(--ok);border-color:var(--ok)}
+.chk input:checked+span::after{content:"";position:absolute;left:7px;top:2px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.chk input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.ititle{flex:1;display:flex;align-items:center;gap:.4em;border:0;background:none;text-align:left;padding:.65em 0;cursor:pointer;font-weight:600}
+.item.done .ititle{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(127,127,127,.5)}
+.hrs{margin-left:auto;font-weight:500;font-size:.82em;color:var(--dim);white-space:nowrap;padding-left:.4em}
+.tag{font-size:.7em;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--sel);color:var(--accent);border-radius:6px;padding:.05em .45em}
+.idet{padding:0 0 .8em 2.35em;font-size:.95em}.idet p{margin:.35em 0}.res{margin:.2em 0 .4em;padding-left:1.2em}.res li{margin:.15em 0}
+.app{background:var(--okbg);color:var(--ok);border-radius:10px;padding:.4em .7em}
+.note{display:block;font-size:.85em;color:var(--dim);margin-top:.5em}.note textarea{display:block;width:100%;margin-top:.25em;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:.5em;resize:vertical}
+.when{font-size:.8em;color:var(--dim)}.empty{color:var(--dim);padding:.5em 0}
+.proj{display:flex;gap:.6em;align-items:flex-start;margin-top:.7em;padding:.75em;border:1px dashed var(--c);border-radius:12px;background:color-mix(in srgb,var(--c) 8%,transparent)}.proj p{margin:.2em 0 0}.proj.done{border-style:solid}
+.mapwrap{position:relative}#cv3d{display:block;width:100%;height:min(68vh,620px);border-radius:18px;border:1px solid var(--line);touch-action:none;cursor:grab}
+.maphint{text-align:center;font-size:.8em;color:var(--dim);margin:.4em 0}
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8em 1em;box-shadow:var(--shadow)}.mapcard h3{display:flex;gap:.5em;align-items:center;margin:0 0 .3em}.mapcard p{margin:.3em 0}
+.btn{display:inline-block;border:0;border-radius:10px;padding:.55em 1em;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}[data-theme=dark] .btn{color:#0e121b}
+.btn.ghost{background:var(--sel);color:var(--accent)}.btn.danger{background:var(--bad);color:#fff}
+.verdict{border:2px solid var(--gold);background:linear-gradient(135deg,rgba(245,159,0,.1),var(--card))}
+.routes,.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.7em}.routes .card,.facts .card{margin:.3em 0}
+.rv{font-weight:800;color:var(--accent);margin:.1em 0}.fk{font-size:.82em;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}.fv{font-size:1.25em;font-weight:800;margin:.15em 0}
+.fact p{margin:.35em 0;font-size:.93em}.src{font-size:.8em!important;color:var(--dim)}
+.calc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6em}.calc label{display:flex;flex-direction:column;font-size:.85em;color:var(--dim);font-weight:600;gap:.2em}
+.calc input,.calc select{padding:.5em .6em;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:500;font-size:1rem}
+.out{margin-top:.8em;padding:.8em;border-radius:12px;background:var(--bg)}.out p{margin:.3em 0}.big{font-size:1.5em;font-weight:800}.good{color:var(--ok)}.warn{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;margin:.5em 0}.kpis div{background:var(--bg);border-radius:12px;padding:.6em;text-align:center}.kpis b{display:block;font-size:1.5em}.kpis span{font-size:.8em;color:var(--dim)}
+#hpw{width:4.2em;padding:.25em .4em;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.heat{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;max-width:300px}.heat i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.heat .l1{background:#a5d8ff}.heat .l2{background:#74c0fc}.heat .l3{background:#4dabf7}.heat .l4{background:#1c7ed6}
+.pstages{list-style:none;padding:0;margin:0}.pstages button{display:flex;align-items:center;gap:.6em;width:100%;border:0;background:none;padding:.35em 0;cursor:pointer;text-align:left}
+.pt{flex:0 0 42%;font-weight:600;font-size:.92em}.pstages .bar{flex:1}.pp{width:3em;text-align:right;font-weight:700;font-size:.88em;color:var(--dim)}
+.tog{display:flex;gap:.5em;align-items:center;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1b1f2a;color:#fff;padding:.6em 1em;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:90vw;z-index:50;font-weight:600}
+[data-theme=dark] #toast{background:#e8ebf2;color:#0e121b}
+@media(max-width:480px){.hero{flex-direction:column;text-align:center}.next{text-align:left}.pt{flex-basis:48%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button id="logo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2324368c'/%3E%3Cstop offset='1' stop-color='%230a0e22'/%3E%3C/linearGradient%3E%3CclipPath id='c'%3E%3Crect width='512' height='512' rx='112'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url%28%23c%29'%3E%3Crect width='512' height='512' fill='url%28%23g%29'/%3E%3Ccircle cx='90' cy='90' r='4' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='150' cy='60' r='3' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='420' cy='80' r='4' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='380' cy='150' r='3' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='70' cy='200' r='3' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='460' cy='230' r='3' fill='%23ffffff' opacity='0.8'/%3E%3Cpath d='M40 470 L256 120 L472 470 Z' fill='%234660a8'/%3E%3Cpath d='M256 120 L472 470 L300 470 Z' fill='%232e4280'/%3E%3Cpath d='M256 120 L300 192 L275 182 L256 200 L236 180 L214 190 Z' fill='%23ecf2fc'/%3E%3Cpolyline points='256.0,430.0 280.0,425.2 302.6,420.3 323.2,415.5 341.1,410.7 356.1,405.8 367.8,401.0 375.9,396.2 380.4,391.3 381.2,386.5 378.4,381.7 372.3,376.8 363.1,372.0 351.3,367.2 337.3,362.3 321.5,357.5 304.5,352.7 286.8,347.8 269.1,343.0 251.7,338.2 235.3,333.3 220.1,328.5 206.8,323.7 195.4,318.8 186.3,314.0 179.7,309.2 175.6,304.3 174.1,299.5 175.0,294.7 178.1,289.8 183.3,285.0 190.4,280.2 198.9,275.3 208.5,270.5 218.9,265.7 229.7,260.8 240.5,256.0 251.0,251.2 260.8,246.3 269.8,241.5 277.6,236.7 284.1,231.8 289.1,227.0 292.7,222.2 294.8,217.3 295.4,212.5 294.6,207.7 292.7,202.8 289.8,198.0 286.1,193.2 281.7,188.3 277.1,183.5 272.4,178.7 267.8,173.8 263.5,169.0 259.8,164.2 256.7,159.3 254.3,154.5 252.8,149.7 252.1,144.8 252.2,140.0' fill='none' stroke='%23fcc419' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='256.0' cy='430.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Ccircle cx='363.1' cy='372.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Ccircle cx='186.3' cy='314.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Ccircle cx='240.5' cy='256.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Ccircle cx='289.8' cy='198.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Ccircle cx='252.2' cy='140.0' r='15' fill='%23fcc419' stroke='%23ffffff' stroke-width='5'/%3E%3Cpath d='M256 140 L256 52' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M259 54 L318 72 L259 92 Z' fill='%23ff6b6b'/%3E%3C/g%3E%3C/svg%3E" alt=""> Scalar to Frontier</button>
+  <nav id="tabs"><button data-tab="road">Roadmap</button><button data-tab="map">3D map</button><button data-tab="real">Reality check</button><button data-tab="prog">Progress</button><button data-tab="set">Settings</button></nav>
+  <div class="stats"><span id="pct"></span><div class="ptrack"><div id="prog"></div></div>
+    <button class="icon" id="btn-theme" aria-label="Light or dark">☾</button><button class="icon" id="btn-full" aria-label="Full screen">⛶</button></div>
+</header>
+<main id="main"></main>
+<div id="toast" hidden></div>
+<script>
+// Scalar to Frontier: the roadmap. Each stage has items; each item: id, t (title), what, why, res (learning resources by name),
+// h (rough hours of study and practice), app (one of your own apps that practises it, if any), deep (true = optional depth).
+'use strict';
+const ROADMAP = [
+{ id: 'math', t: 'Maths foundations', c: '#4dabf7', intro: 'Everything a language model does is linear algebra, calculus and probability running on floating-point numbers. You do not need a maths degree, but you need these to read papers and debug training.',
+  project: 'Derive the gradient of softmax cross-entropy by hand, then check it numerically in NumPy against finite differences.',
+  items: [
+  { id: 'm1', t: 'Algebra, functions and logarithms', what: 'Manipulating equations, functions and their graphs, exponents and logarithms, sums and products.', why: 'Loss functions, learning-rate schedules and scaling laws are written in this language, and log probabilities are everywhere in language models.', res: ['Khan Academy: Algebra and Precalculus', 'Mathematics for Machine Learning (Deisenroth, Faisal, Ong), chapter 1'], h: 20, app: 'Asymptote' },
+  { id: 'm2', t: 'Linear algebra', what: 'Vectors, matrices, matrix multiplication, dot products, norms, rank, eigenvectors and the singular value decomposition.', why: 'A transformer is mostly matrix multiplications. Embeddings are vectors, attention is dot products, and LoRA and quantisation rely on low-rank and SVD ideas.', res: ['3Blue1Brown: Essence of Linear Algebra (video series)', 'Gilbert Strang: MIT 18.06 Linear Algebra (MIT OpenCourseWare)', 'Mathematics for Machine Learning, chapters 2 to 4'], h: 60, app: 'Asymptote' },
+  { id: 'm3', t: 'Calculus and the chain rule', what: 'Derivatives, partial derivatives, gradients, the chain rule, Jacobians and a little Taylor expansion.', why: 'Backpropagation is the chain rule applied through a huge graph. Without it you cannot understand why training works or why it blows up.', res: ['3Blue1Brown: Essence of Calculus', 'Khan Academy: Multivariable Calculus', 'The Matrix Calculus You Need for Deep Learning (Parr and Howard)'], h: 50, app: 'Asymptote' },
+  { id: 'm4', t: 'Probability', what: 'Random variables, distributions (categorical, Gaussian), expectation, variance, conditional probability, Bayes rule and maximum likelihood.', why: 'A language model is a probability distribution over the next token. Sampling, perplexity and training by maximum likelihood are all probability.', res: ['Introduction to Probability (Blitzstein and Hwang), with the free Harvard Stat 110 lectures', 'Mathematics for Machine Learning, chapter 6'], h: 50 },
+  { id: 'm5', t: 'Statistics and experiment design', what: 'Sampling, confidence intervals, variance of estimates, significance and how many runs you need before you believe a difference.', why: 'Benchmark scores and ablations are noisy. Knowing statistics stops you from fooling yourself with a lucky run.', res: ['Think Stats (Allen Downey, free online)', 'Adding Error Bars to Evals (Evan Miller, Anthropic, 2024)'], h: 25 },
+  { id: 'm6', t: 'Information theory', what: 'Entropy, cross-entropy, KL divergence, bits per token and compression.', why: 'The training loss of a language model is cross-entropy. KL divergence appears in RLHF, distillation and DPO. A good model is a good compressor.', res: ['Information Theory, Inference, and Learning Algorithms (David MacKay, free PDF)', 'Chris Olah: Visual Information Theory (blog post)'], h: 20 },
+  { id: 'm7', t: 'Optimisation', what: 'Gradient descent, stochastic gradients, momentum, convexity, saddle points, Adam and second-order ideas.', why: 'Every model you train is the result of an optimiser. Choosing and tuning it decides whether a run works.', res: ['Convex Optimization (Boyd and Vandenberghe), chapters 1 to 4 and 9', 'Why Momentum Really Works (Gabriel Goh, Distill)', 'Adam: A Method for Stochastic Optimization (Kingma and Ba, 2014)'], h: 35, app: 'Asymptote' },
+  { id: 'm8', t: 'Floating point and numerical stability', what: 'How FP32, FP16, BF16, FP8 and integer formats store numbers, rounding, overflow, underflow, and tricks like log-sum-exp.', why: 'Modern training runs in BF16 or FP8 and inference in 4-bit or lower. Most mysterious NaNs come from numerics.', res: ['What Every Computer Scientist Should Know About Floating-Point Arithmetic (David Goldberg)', 'NVIDIA: Train With Mixed Precision (documentation)'], h: 15, app: 'Cfast' },
+  { id: 'm9', t: 'Maths for efficient AI', deep: true, what: 'Low-rank approximation, random projections, sparsity, quantisation error and counting operations.', why: 'Running a strong model at home is a game of doing fewer and cheaper operations without losing quality.', res: ['Numerical Linear Algebra (Trefethen and Bau)', 'GPTQ and AWQ papers for quantisation error in practice'], h: 30, app: 'Asymptote' }
+]},
+{ id: 'prog', t: 'Programming foundations', c: '#69db7c', intro: 'You will write a lot of Python for research, and some C, C++ and GPU code for speed. Strong engineering habits save months.',
+  project: 'Write a command-line tool in Python that reads a large text file, counts words with a dictionary and prints the top 100, with unit tests and a profile of where the time goes. Then rewrite the hot loop in C and compare.',
+  items: [
+  { id: 'p1', t: 'Python, fluently', what: 'Data types, functions, classes, iterators and generators, modules, virtual environments and packaging.', why: 'Nearly all AI research code, PyTorch included, is driven from Python.', res: ['The official Python Tutorial (docs.python.org)', 'Fluent Python (Luciano Ramalho)', 'Automate the Boring Stuff with Python (Al Sweigart, free online)'], h: 80, app: 'Gaze to Gear 3D' },
+  { id: 'p2', t: 'NumPy and array thinking', what: 'N-dimensional arrays, broadcasting, vectorised operations, indexing and memory layout (strides).', why: 'Tensors in PyTorch behave like NumPy arrays. Thinking in whole arrays instead of loops is the core skill.', res: ['NumPy: the absolute basics for beginners (numpy.org)', 'From Python to NumPy (Nicolas Rougier, free online)'], h: 25 },
+  { id: 'p3', t: 'Linux, the shell and Git', what: 'Command line, files and permissions, processes, SSH, tmux, environment variables, and version control with Git.', why: 'Every training machine and GPU server runs Linux, usually headless. Git keeps your experiments reproducible.', res: ['The Missing Semester of Your CS Education (MIT, free)', 'Pro Git (Scott Chacon, free online)'], h: 30 },
+  { id: 'p4', t: 'C and memory', what: 'Pointers, arrays, structs, stack and heap, manual memory management, compiling and linking.', why: 'Inference engines like llama.cpp are C and C++. Understanding memory is the key to speed.', res: ['The C Programming Language (Kernighan and Ritchie)', 'Harvard CS50 (free)'], h: 60, app: 'Dereference' },
+  { id: 'p5', t: 'C++ for performance code', what: 'Classes, templates, RAII, the standard library, and modern C++ features used in CUDA and inference code.', why: 'CUDA kernels, PyTorch internals and most fast inference servers are written in C++.', res: ['A Tour of C++ (Bjarne Stroustrup)', 'learncpp.com (free)'], h: 50 },
+  { id: 'p6', t: 'Data structures and algorithms', what: 'Arrays, hash maps, heaps, trees, graphs, sorting, searching and big-O complexity.', why: 'Tokenisers, deduplication, data pipelines and search in decoding all need them.', res: ['The Algorithm Design Manual (Steven Skiena)', 'Introduction to Algorithms (Cormen, Leiserson, Rivest, Stein)'], h: 60 },
+  { id: 'p7', t: 'Testing, debugging and profiling', what: 'Unit tests, assertions, debuggers, profilers (cProfile, py-spy, perf), logging and reproducible seeds.', why: 'Silent bugs in ML code produce models that train but are worse. Tests and profiling catch them early.', res: ['pytest documentation', 'Python Testing with pytest (Brian Okken)', 'Brendan Gregg: Systems Performance'], h: 20 },
+  { id: 'p8', t: 'Rust or another systems language', deep: true, what: 'Ownership, borrowing, traits and safe concurrency.', why: 'Hugging Face tokenizers and several inference tools are written in Rust; it is a good choice for fast, safe tooling.', res: ['The Rust Programming Language (free online book)', 'Rustlings exercises'], h: 50, app: 'BitScribe Learn (Rust edition)' }
+]},
+{ id: 'sys', t: 'Computer systems and hardware', c: '#ffa94d', intro: 'Training and running models is limited by memory bandwidth, caches, storage and networks as much as by maths. This stage teaches you what the machine is really doing.',
+  project: 'Measure your own computer: memory bandwidth with a simple copy benchmark, matrix multiply speed in NumPy, and disk read speed. Draw a roofline chart for it.',
+  items: [
+  { id: 's1', t: 'Computer architecture', what: 'CPU pipelines, caches, memory hierarchy, SIMD vector units, branch prediction and multicore.', why: 'Whether a model runs at 2 or 20 tokens per second on your computer depends on how well it uses caches and memory bandwidth.', res: ['Computer Systems: A Programmer\'s Perspective (Bryant and O\'Hallaron)', 'Computer Organization and Design RISC-V Edition (Patterson and Hennessy)'], h: 60 },
+  { id: 's2', t: 'Assembly language', what: 'Registers, instructions, calling conventions, SIMD instructions (AVX, NEON) on x86-64 and ARM.', why: 'Reading assembly lets you check what the compiler made of your hot loops, and the fastest CPU kernels in llama.cpp are hand-tuned SIMD.', res: ['Your own assembly courses', 'Agner Fog: optimisation manuals (free)'], h: 40, app: 'Long Mode (x86-64) and AssArm (ARMv7)' },
+  { id: 's3', t: 'Operating systems', what: 'Processes and threads, virtual memory, memory-mapped files, scheduling, system calls and I/O.', why: 'Data loaders, memory-mapped model weights and multi-process training all depend on the OS.', res: ['Operating Systems: Three Easy Pieces (Arpaci-Dusseau, free online)'], h: 40 },
+  { id: 's4', t: 'Storage, filesystems and compression', what: 'SSDs, filesystems, file formats, compression and checksums.', why: 'Pretraining data is terabytes. Reading it fast and storing checkpoints safely is real engineering.', res: ['Operating Systems: Three Easy Pieces, persistence chapters', 'Designing Data-Intensive Applications (Martin Kleppmann)'], h: 20, app: 'Superblock' },
+  { id: 's5', t: 'Performance engineering and the roofline model', what: 'Arithmetic intensity, compute-bound versus memory-bound work, benchmarking and the roofline chart.', why: 'This single idea explains why big-batch training is compute-bound and single-user chat is memory-bound.', res: ['Roofline: An Insightful Visual Performance Model (Williams, Waterman, Patterson, 2009)', 'Making Deep Learning Go Brrrr From First Principles (Horace He, blog)'], h: 15, app: 'Cfast' },
+  { id: 's6', t: 'Networking basics', what: 'TCP/IP, bandwidth and latency, Ethernet speeds, and the idea of collective communication.', why: 'Multi-GPU and multi-computer training spends much of its time sending gradients over links.', res: ['Computer Networking: A Top-Down Approach (Kurose and Ross)'], h: 20 },
+  { id: 's7', t: 'Chip design basics', deep: true, what: 'Logic, processors and accelerators from the hardware side.', why: 'Understanding how tensor cores and memory are built makes GPU behaviour obvious instead of magic.', res: ['Digital Design and Computer Architecture (Harris and Harris)', 'Nand2Tetris (free course)'], h: 40, app: 'Tapeout and Triangle Forge' }
+]},
+{ id: 'gpu', t: 'GPU programming', c: '#f783ac', intro: 'Models are trained and served on GPUs and other accelerators. Knowing how to make them fast is what separates using models from building them.',
+  project: 'Write a CUDA (or Triton) matrix multiply that reaches at least half the speed of cuBLAS on your GPU, step by step from the naive version.',
+  items: [
+  { id: 'g1', t: 'How a GPU works', what: 'Streaming multiprocessors, warps, threads and blocks, registers, shared memory, high-bandwidth memory and tensor cores.', why: 'Every speed trick in modern AI (FlashAttention, fused kernels, quantised kernels) is about using this hardware well.', res: ['Programming Massively Parallel Processors (Hwu, Kirk, El Hajj)', 'NVIDIA CUDA C++ Programming Guide'], h: 30 },
+  { id: 'g2', t: 'CUDA programming', what: 'Kernels, memory transfers, synchronisation, coalesced access and occupancy.', why: 'CUDA is the language of most AI kernels and of PyTorch extensions.', res: ['NVIDIA CUDA C++ Programming Guide and samples', 'GPU MODE lectures (free, YouTube)'], h: 60 },
+  { id: 'g3', t: 'Fast matrix multiplication', what: 'Tiling, shared memory, register blocking, vectorised loads and tensor-core instructions.', why: 'Matrix multiply is about 90% of the work in a transformer. Writing one well teaches you everything else.', res: ['How to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance (Simon Boehm, blog)', 'CUTLASS documentation'], h: 40 },
+  { id: 'g4', t: 'Triton and kernel fusion', what: 'Writing GPU kernels in Python with Triton, and fusing several operations into one pass over memory.', why: 'Most new kernels in research are written in Triton because it is quicker than CUDA and nearly as fast.', res: ['Triton tutorials (triton-lang.org)', 'Liger Kernel and Unsloth source code as examples'], h: 30 },
+  { id: 'g5', t: 'Profiling GPU code', what: 'Nsight Systems, Nsight Compute, PyTorch profiler, reading timelines and finding bottlenecks.', why: 'You cannot speed up what you have not measured.', res: ['NVIDIA Nsight documentation', 'PyTorch Profiler tutorial'], h: 15 },
+  { id: 'g6', t: 'FlashAttention and memory-aware algorithms', what: 'Computing attention in tiles without storing the full attention matrix, and online softmax.', why: 'FlashAttention made long contexts practical and is the textbook example of an IO-aware algorithm.', res: ['FlashAttention (Dao et al., 2022) and FlashAttention-2 (Dao, 2023)', 'Online normalizer calculation for softmax (Milakov and Gimelshein, 2018)'], h: 25 },
+  { id: 'g7', t: 'Other accelerators', deep: true, what: 'AMD ROCm and HIP, Apple Metal and MLX, Vulkan compute, and TPUs.', why: 'Your home computer in a few years may not be NVIDIA. Portable skills keep your options open.', res: ['ROCm documentation', 'Apple MLX documentation and examples', 'How to Scale Your Model (Google DeepMind, free online book, TPU-focused)'], h: 25, app: 'Triangle Forge' }
+]},
+{ id: 'ml', t: 'Machine learning fundamentals', c: '#9775fa', intro: 'Before deep learning, learn the ideas every model shares: fitting data, generalising, and measuring properly.',
+  project: 'Train logistic regression on a small text classification dataset from scratch in NumPy, with a proper train, validation and test split and a learning curve.',
+  items: [
+  { id: 'l1', t: 'Supervised learning and loss functions', what: 'Inputs, targets, models, losses (squared error, cross-entropy), and fitting by gradient descent.', why: 'Pretraining a language model is supervised learning where the target is the next token.', res: ['Andrew Ng: Machine Learning Specialization (Coursera)', 'Stanford CS229 lecture notes (free)'], h: 30, app: 'NeuroForge' },
+  { id: 'l2', t: 'Linear and logistic regression', what: 'The simplest models, built and trained by hand.', why: 'A transformer\'s final layer is just logistic regression over the vocabulary.', res: ['Hands-On Machine Learning with Scikit-Learn, Keras and TensorFlow (Aurelien Geron)'], h: 15 },
+  { id: 'l3', t: 'Generalisation, overfitting and regularisation', what: 'Bias and variance, overfitting, weight decay, early stopping and the double descent puzzle.', why: 'Knowing when a model memorises instead of learning is vital, especially for small home-trained models.', res: ['The Elements of Statistical Learning (Hastie, Tibshirani, Friedman, free PDF)', 'Deep Double Descent (Nakkiran et al., 2019)'], h: 20 },
+  { id: 'l4', t: 'Splitting data and measuring results', what: 'Train, validation and test sets, cross-validation, leakage, accuracy, precision, recall and calibration.', why: 'Most claims of a better model come from a bad split or a leaked test set.', res: ['Hands-On Machine Learning, chapters 2 and 3', 'scikit-learn user guide: model evaluation'], h: 15 },
+  { id: 'l5', t: 'Classic models', deep: true, what: 'k-nearest neighbours, decision trees, random forests, gradient boosting, support vector machines.', why: 'They are still the best baseline for small tabular problems and teach how features and capacity interact.', res: ['Pattern Recognition and Machine Learning (Christopher Bishop)', 'scikit-learn tutorials'], h: 25 },
+  { id: 'l6', t: 'Unsupervised learning and embeddings', what: 'Clustering, PCA, nearest-neighbour search and the idea of a learned representation.', why: 'Embeddings and vector search power retrieval, deduplication and data filtering.', res: ['Hands-On Machine Learning, chapters 8 and 9', 'Faiss documentation'], h: 15 }
+]},
+{ id: 'dl', t: 'Deep learning', c: '#3bc9db', intro: 'Neural networks, backpropagation and the craft of making training actually work.',
+  project: 'Build micrograd (a tiny autograd engine) from scratch, then a multilayer network in PyTorch that you train and debug until it beats a baseline.',
+  items: [
+  { id: 'd1', t: 'Neural networks and backpropagation by hand', what: 'Neurons, layers, activations, and computing gradients backwards through a graph.', why: 'If you can build backprop yourself, nothing in a training framework is magic.', res: ['Andrej Karpathy: Neural Networks: Zero to Hero, lecture 1 (micrograd)', '3Blue1Brown: Neural Networks series'], h: 25, app: 'NeuroForge' },
+  { id: 'd2', t: 'PyTorch, fluently', what: 'Tensors, autograd, nn.Module, data loaders, devices, torch.compile and saving checkpoints.', why: 'PyTorch is the framework used for nearly all open model training today.', res: ['PyTorch tutorials (pytorch.org)', 'Deep Learning with PyTorch (Stevens, Antiga, Viehmann)'], h: 50 },
+  { id: 'd3', t: 'Initialisation and normalisation', what: 'Weight initialisation, residual connections, batch norm, layer norm and RMSNorm.', why: 'Deep networks only train because of these. Getting them wrong makes deep transformers diverge.', res: ['Karpathy: Zero to Hero, makemore part 3 (activations, gradients, batch norm)', 'Understanding Deep Learning (Simon Prince, 2023, free PDF), chapter 11'], h: 15 },
+  { id: 'd4', t: 'Optimisers and learning-rate schedules', what: 'SGD, momentum, Adam, AdamW, warmup, cosine decay, gradient clipping and newer optimisers like Muon.', why: 'The optimiser and its learning rate are the most important hyperparameters of any run.', res: ['Decoupled Weight Decay Regularization (Loshchilov and Hutter, 2017)', 'Keller Jordan: Muon optimizer write-up and the modded-nanogpt speedrun'], h: 20 },
+  { id: 'd5', t: 'Convolutional networks', what: 'Convolutions, pooling, ResNets and how images are processed.', why: 'They are the root of computer vision and many ideas (residuals, normalisation) came from them.', res: ['Stanford CS231n: Deep Learning for Computer Vision (free notes and lectures)', 'fast.ai: Practical Deep Learning for Coders'], h: 25 },
+  { id: 'd6', t: 'Sequence models before transformers', what: 'Recurrent networks, LSTMs, sequence-to-sequence and the first attention mechanisms.', why: 'They show why transformers won and they are coming back in new forms (state-space models).', res: ['Chris Olah: Understanding LSTM Networks (blog)', 'Neural Machine Translation by Jointly Learning to Align and Translate (Bahdanau et al., 2014)'], h: 15 },
+  { id: 'd7', t: 'Debugging training', what: 'Reading loss curves, gradient norms, activation statistics, overfitting a single batch, and unit-testing a model.', why: 'Most of building a model is finding out why the loss did something strange.', res: ['A Recipe for Training Neural Networks (Andrej Karpathy, blog, 2019)', 'Deep Learning Tuning Playbook (Google Research, GitHub)'], h: 20 },
+  { id: 'd8', t: 'A deep learning textbook', what: 'A full, careful course covering the theory behind everything above.', why: 'Videos get you started; a book fills the gaps.', res: ['Understanding Deep Learning (Simon Prince, 2023, free PDF)', 'Dive into Deep Learning (d2l.ai, free)', 'Deep Learning (Goodfellow, Bengio, Courville, free online)'], h: 80 }
+]},
+{ id: 'lm', t: 'Language modelling and tokenisation', c: '#ffd43b', intro: 'How text becomes numbers and how a model learns to predict the next piece of it.',
+  project: 'Train your own byte-pair encoding tokeniser on a text corpus, then a character-level and a token-level bigram model, and compare their loss per byte.',
+  items: [
+  { id: 't1', t: 'Language models from counting', what: 'Bigram and n-gram models, smoothing, perplexity and sampling text.', why: 'The simplest language model makes the goal clear: assign high probability to real text.', res: ['Karpathy: Zero to Hero, makemore part 1', 'Speech and Language Processing (Jurafsky and Martin, 3rd edition draft, free), chapter 3'], h: 10 },
+  { id: 't2', t: 'Word embeddings', what: 'Turning words into vectors, word2vec, and why similar words land close together.', why: 'Every transformer starts with an embedding table.', res: ['Efficient Estimation of Word Representations in Vector Space (Mikolov et al., 2013)', 'Jay Alammar: The Illustrated Word2vec'], h: 10 },
+  { id: 't3', t: 'Unicode, text cleaning and normalisation', what: 'UTF-8, code points, normalisation forms, whitespace and the mess of real web text.', why: 'Tokeniser bugs from bad text handling quietly damage every model trained on them.', res: ['Joel Spolsky: The Absolute Minimum Every Software Developer Must Know About Unicode', 'Unicode Standard Annex 15 (normalisation)'], h: 8 },
+  { id: 't4', t: 'Byte-pair encoding tokenisers', what: 'Building BPE from scratch: merges, vocabulary, encoding and decoding, regex pre-splitting.', why: 'Tokenisation decides how efficiently your model reads text, code and numbers.', res: ['Karpathy: Let\'s build the GPT Tokenizer (video) and minbpe (GitHub)', 'Neural Machine Translation of Rare Words with Subword Units (Sennrich et al., 2016)'], h: 15, app: 'BitScribe Learn' },
+  { id: 't5', t: 'SentencePiece and other tokenisers', what: 'Unigram language-model tokenisers, byte fallback, tiktoken and Hugging Face tokenizers.', why: 'You will use and compare these when you pick a tokeniser for your own model.', res: ['SentencePiece (Kudo and Richardson, 2018)', 'Hugging Face tokenizers documentation', 'tiktoken (GitHub)'], h: 8 },
+  { id: 't6', t: 'Tokeniser design choices', what: 'Vocabulary size, multilingual coverage, code and whitespace, digits, special and chat tokens.', why: 'These choices are permanent once you pretrain, and they matter a lot for maths and code.', res: ['Llama 3 and DeepSeek-V3 reports, tokeniser sections', 'Tokenizer Choice For LLM Training: Negligible or Crucial? (Ali et al., 2023)'], h: 6 },
+  { id: 't7', t: 'Beyond tokens', deep: true, what: 'Byte-level and patch-based models that skip a fixed tokeniser.', why: 'A possible future direction; good to know the trade-offs.', res: ['Byte Latent Transformer (Pagnoni et al., Meta, 2024)', 'ByT5 (Xue et al., 2021)'], h: 6 }
+]},
+{ id: 'tf', t: 'Transformers', c: '#ff8787', intro: 'The architecture behind Claude and every other frontier language model. Build one from nothing.',
+  project: 'Write a GPT from scratch (no libraries beyond PyTorch tensors), train it on a small dataset until it writes coherent sentences, and add RoPE, RMSNorm, SwiGLU and grouped-query attention one at a time, measuring each.',
+  items: [
+  { id: 'x1', t: 'Attention from scratch', what: 'Queries, keys and values, scaled dot-product attention, causal masking and multi-head attention.', why: 'Attention is how the model uses context. Every later idea modifies it.', res: ['Attention Is All You Need (Vaswani et al., 2017)', 'Jay Alammar: The Illustrated Transformer', 'Karpathy: Let\'s build GPT: from scratch, in code, spelled out (video)'], h: 15, app: 'BitScribe Learn and Ramble' },
+  { id: 'x2', t: 'The decoder-only GPT', what: 'Embeddings, transformer blocks, residual stream, the output head and next-token training.', why: 'This is the shape of Claude-class models: a stack of the same block, repeated.', res: ['Karpathy: nanoGPT and build-nanogpt (GitHub)', 'The Annotated Transformer (Harvard NLP)', 'Language Models are Few-Shot Learners (GPT-3, Brown et al., 2020)'], h: 30, app: 'BitScribe Learn' },
+  { id: 'x3', t: 'Positional encodings', what: 'Sinusoidal, learned, rotary (RoPE) and ALiBi positions.', why: 'RoPE is used by almost every open model today and decides how well context can be stretched.', res: ['RoFormer: Enhanced Transformer with Rotary Position Embedding (Su et al., 2021)', 'EleutherAI blog: Rotary Embeddings'], h: 8 },
+  { id: 'x4', t: 'The modern block', what: 'Pre-norm, RMSNorm, SwiGLU feed-forward, grouped-query attention, QK-norm and weight tying.', why: 'These small changes add up to large gains in quality and stability over the 2017 design.', res: ['GLU Variants Improve Transformer (Shazeer, 2020)', 'GQA (Ainslie et al., 2023)', 'Llama 2 and Llama 3 papers, architecture sections'], h: 10 },
+  { id: 'x5', t: 'Mixture of experts', what: 'Routing each token to a few expert feed-forward networks, load balancing and expert parallelism.', why: 'Most top open models (DeepSeek-V3, Qwen3 MoE, gpt-oss) are MoE: huge total size, small active size, which also suits home inference.', res: ['Switch Transformers (Fedus et al., 2021)', 'DeepSeekMoE (Dai et al., 2024)', 'DeepSeek-V3 Technical Report (2024)'], h: 15 },
+  { id: 'x6', t: 'The KV cache and generation', what: 'Caching keys and values during decoding, multi-query and multi-head latent attention.', why: 'The KV cache decides how much memory long chats need on your computer.', res: ['DeepSeek-V2 paper (multi-head latent attention)', 'Efficiently Scaling Transformer Inference (Pope et al., 2022)'], h: 8 },
+  { id: 'x7', t: 'Scaling laws', what: 'How loss improves with parameters, data and compute; compute-optimal training (Chinchilla) and over-training small models.', why: 'Scaling laws let you predict a big run from small ones and plan what your budget can reach.', res: ['Scaling Laws for Neural Language Models (Kaplan et al., 2020)', 'Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)', 'Epoch AI: scaling law reports'], h: 12, app: 'Crawl to Checkpoint 3D' },
+  { id: 'x8', t: 'Ternary and low-bit models', deep: true, what: 'Training models whose weights are -1, 0 or +1 (BitNet b1.58) and other low-bit designs.', why: 'Low-bit models are one of the most promising routes to strong models on home hardware.', res: ['The Era of 1-bit LLMs: BitNet b1.58 (Ma et al., 2024)', 'BitNet b1.58 2B4T Technical Report (Microsoft, 2025)'], h: 15, app: 'BitScribe Learn and Ramble' }
+]},
+{ id: 'data', t: 'Data', c: '#a9e34b', intro: 'Frontier models are trained on tens of trillions of tokens. The quality of that data matters more than almost any architectural trick.',
+  project: 'Download one Common Crawl segment (or a FineWeb sample), extract text, deduplicate it with MinHash, filter it with a small quality classifier, and tokenise it into training shards.',
+  items: [
+  { id: 'a1', t: 'Where training data comes from', what: 'Common Crawl, books, code (GitHub), papers, Wikipedia, forums, and licensed or synthetic data.', why: 'Knowing the sources tells you what your model will know and what it will be missing.', res: ['The Pile (Gao et al., 2020)', 'Dolma (AI2, 2024)', 'Common Crawl documentation'], h: 8, app: 'Crawl to Checkpoint 3D' },
+  { id: 'a2', t: 'Extracting text from the web', what: 'HTML parsing, boilerplate removal, language identification and encoding repair.', why: 'Raw web pages are mostly menus and ads. Clean extraction is the first quality filter.', res: ['trafilatura documentation', 'fastText language identification'], h: 10 },
+  { id: 'a3', t: 'Deduplication', what: 'Exact hashing, MinHash with locality-sensitive hashing, suffix arrays and near-duplicate removal.', why: 'Duplicates waste compute and make models memorise. Deduplication reliably improves models.', res: ['Deduplicating Training Data Makes Language Models Better (Lee et al., 2022)', 'datatrove (Hugging Face, GitHub)'], h: 12 },
+  { id: 'a4', t: 'Quality filtering', what: 'Heuristic rules, perplexity filters and trained classifiers that score educational value.', why: 'FineWeb-Edu showed that filtering for quality can match much bigger unfiltered datasets.', res: ['The FineWeb Datasets (Penedo et al., 2024)', 'DataComp-LM (Li et al., 2024)'], h: 12 },
+  { id: 'a5', t: 'Safety and privacy filtering', what: 'Removing personal information, malware, abuse material and toxic content; respecting robots.txt and opt-outs.', why: 'A private model should not leak other people\'s data, and some content must never be in a dataset.', res: ['Dolma paper, filtering sections', 'Presidio (Microsoft) for PII detection'], h: 8 },
+  { id: 'a6', t: 'Data mixtures and curricula', what: 'Balancing web, code, maths, books and languages, upsampling high quality data, and annealing at the end.', why: 'The mixture decides the model\'s strengths: more code and maths gives better reasoning.', res: ['DoReMi (Xie et al., 2023)', 'OLMo 2 paper (AI2, 2025), mid-training sections'], h: 8 },
+  { id: 'a7', t: 'Synthetic data', what: 'Using existing models to write, rewrite and check training data, and the risks of model collapse.', why: 'Synthetic data is now a large part of frontier training, especially for reasoning and post-training.', res: ['Textbooks Are All You Need (phi-1, Gunasekar et al., 2023)', 'Cosmopedia (Hugging Face, 2024)'], h: 8, app: 'BitScribe Learn (textbook writer)' },
+  { id: 'a8', t: 'Copyright, licences and the law', what: 'Licences of datasets and models, copyright, privacy law (including Australia\'s Privacy Act) and terms of use.', why: 'What you may train on and share depends on the law where you live and on each source\'s licence.', res: ['Office of the Australian Information Commissioner: guidance on privacy and AI', 'Data Provenance Initiative (Longpre et al., 2023)'], h: 6 },
+  { id: 'a9', t: 'Storing and streaming data', what: 'Tokenised binary shards, Parquet, memory mapping, shuffling at scale and resumable data loaders.', why: 'A training run that cannot resume exactly where it stopped wastes days.', res: ['Hugging Face datasets documentation (streaming)', 'MosaicML Streaming (GitHub)'], h: 6 }
+]},
+{ id: 'pre', t: 'Pretraining', c: '#748ffc', intro: 'Turning data and compute into a base model. This is where small mistakes cost the most.',
+  project: 'Pretrain a model of about 100 to 500 million parameters on a few billion tokens, end to end, with evaluation during training, and reproduce a published loss curve (for example a nanoGPT or nanochat run).',
+  items: [
+  { id: 'r1', t: 'A real training loop', what: 'Data loading, forward and backward passes, gradient accumulation, logging, evaluation and checkpoints.', why: 'Everything else in pretraining hangs off a correct, efficient loop.', res: ['Karpathy: Let\'s reproduce GPT-2 (124M) (video) and nanochat (GitHub, 2025)', 'Crawl to Checkpoint 3D'], h: 25, app: 'Crawl to Checkpoint 3D' },
+  { id: 'r2', t: 'Mixed precision and FP8 training', what: 'BF16 autocast, loss scaling, FP8 with per-block scaling and master weights.', why: 'Lower precision roughly doubles speed and halves memory, which matters even more at home.', res: ['Mixed Precision Training (Micikevicius et al., 2017)', 'DeepSeek-V3 report, FP8 training section'], h: 10 },
+  { id: 'r3', t: 'Budget planning', what: 'The 6 x parameters x tokens rule for training compute, model FLOPs utilisation, and memory for weights, gradients and optimiser state.', why: 'You need to know before you start whether a run takes a day or a century. The Reality check tab has a calculator.', res: ['Transformer Math 101 (EleutherAI blog)', 'The Ultra-Scale Playbook (Hugging Face, 2025, free)'], h: 6 },
+  { id: 'r4', t: 'Hyperparameters and muP', what: 'Learning rate, batch size, warmup, weight decay, and maximal update parameterisation for transferring settings from small to large models.', why: 'You cannot afford to tune a big model directly, so you tune small ones and transfer.', res: ['Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer (Yang et al., 2022)', 'Cerebras: The Practitioner\'s Guide to the Maximal Update Parameterization'], h: 12 },
+  { id: 'r5', t: 'Training stability', what: 'Loss spikes, divergence, z-loss, QK-norm, gradient clipping, and restarting from checkpoints.', why: 'Big runs fail in strange ways; frontier teams spend a lot of effort on stability.', res: ['OLMo 2 paper (stability sections)', 'Small-scale proxies for large-scale Transformer training instabilities (Wortsman et al., 2023)'], h: 10 },
+  { id: 'r6', t: 'Learning-rate schedules for long runs', what: 'Cosine decay, warmup-stable-decay, and annealing on the best data at the end.', why: 'The schedule decides when you can stop and how much the final data can lift the model.', res: ['MiniCPM paper (warmup-stable-decay, Hu et al., 2024)', 'Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations (Hagele et al., 2024)'], h: 6 },
+  { id: 'r7', t: 'Ablations and small-scale science', what: 'Running many small controlled experiments to decide data, architecture and settings before the big run.', why: 'This is how labs make decisions; at home it is the only kind of research you can afford.', res: ['The FineWeb paper (ablation method)', 'modded-nanogpt speedrun history (GitHub)'], h: 15 },
+  { id: 'r8', t: 'Long-context and mid-training', what: 'Extending context length late in training, and mid-training on maths, code and instruction-like data.', why: 'Claude-class models handle very long documents; this is how base models gain that.', res: ['Llama 3 paper, long-context pretraining', 'YaRN (Peng et al., 2023)'], h: 8 },
+  { id: 'r9', t: 'Read the open frontier reports', what: 'Study the full reports of the best open models end to end.', why: 'They are the closest thing to a public recipe for a frontier-class model.', res: ['The Llama 3 Herd of Models (Meta, 2024)', 'DeepSeek-V3 Technical Report (2024)', 'OLMo 2 and Tulu 3 (AI2)', 'Qwen3 Technical Report (2025)'], h: 30 }
+]},
+{ id: 'dist', t: 'Distributed training', c: '#e599f7', intro: 'Large models do not fit on one GPU. You split the model and the data across many devices and keep them in sync.',
+  project: 'Train the same model on two GPUs (or two rented ones) with DDP, then with FSDP, and measure memory and speed for each.',
+  items: [
+  { id: 'q1', t: 'Data parallelism and all-reduce', what: 'Copies of the model on each GPU, splitting the batch and averaging gradients with all-reduce (NCCL).', why: 'The first and simplest way to use more than one GPU.', res: ['PyTorch DistributedDataParallel tutorial', 'NCCL documentation'], h: 10 },
+  { id: 'q2', t: 'Sharding: ZeRO and FSDP', what: 'Splitting optimiser state, gradients and weights across GPUs so bigger models fit.', why: 'Lets a few home or rented GPUs train models several times larger than one could.', res: ['ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (Rajbhandari et al., 2019)', 'PyTorch FSDP documentation', 'DeepSpeed documentation'], h: 12 },
+  { id: 'q3', t: 'Tensor and pipeline parallelism', what: 'Splitting each layer across GPUs (Megatron) and splitting layers into stages with micro-batches.', why: 'How models with hundreds of billions of parameters are trained.', res: ['Megatron-LM (Shoeybi et al., 2019)', 'GPipe (Huang et al., 2018)', 'The Ultra-Scale Playbook (Hugging Face, 2025)'], h: 15 },
+  { id: 'q4', t: 'Sequence, context and expert parallelism', what: 'Splitting long sequences and mixture-of-experts layers across devices.', why: 'Needed for long context and for MoE models like DeepSeek-V3.', res: ['Ring Attention (Liu et al., 2023)', 'DeepSeek-V3 report, DualPipe and expert parallel sections'], h: 10 },
+  { id: 'q5', t: 'Memory maths and activation checkpointing', what: 'Counting memory for weights, gradients, optimiser states and activations; recomputing activations to save memory.', why: 'Lets you work out exactly what fits on the hardware you have.', res: ['Reducing Activation Recomputation in Large Transformer Models (Korthikanti et al., 2022)', 'Transformer Math 101 (EleutherAI)'], h: 6 },
+  { id: 'q6', t: 'Running a cluster', what: 'Job schedulers (Slurm), fault tolerance, fast networks (InfiniBand, RoCE), and renting cloud GPUs.', why: 'If you ever train beyond home scale, you will rent a cluster for days or weeks.', res: ['Stas Bekman: Machine Learning Engineering Open Book (GitHub, free)', 'torchtitan (PyTorch, GitHub)'], h: 12 }
+]},
+{ id: 'post', t: 'Post-training', c: '#ffc078', intro: 'A base model only continues text. Post-training turns it into a helpful, honest assistant with a character, like Claude.',
+  project: 'Fine-tune a small open model into a chat assistant with supervised fine-tuning, then improve it with DPO on preference pairs you collect, and compare the two with blind side-by-side ratings.',
+  items: [
+  { id: 'f1', t: 'Supervised fine-tuning and chat templates', what: 'Training on instruction and response pairs, chat formats and special tokens, loss masking.', why: 'The first step from a text predictor to an assistant.', res: ['Training language models to follow instructions with human feedback (InstructGPT, Ouyang et al., 2022)', 'Hugging Face TRL documentation (SFTTrainer)'], h: 15 },
+  { id: 'f2', t: 'Building instruction data', what: 'Writing, collecting and filtering prompts and answers, diversity, and synthetic generation.', why: 'A model\'s helpfulness comes mostly from the quality of this data.', res: ['LIMA: Less Is More for Alignment (Zhou et al., 2023)', 'Tulu 3 report (AI2, 2024)'], h: 12 },
+  { id: 'f3', t: 'Parameter-efficient fine-tuning', what: 'LoRA, QLoRA and adapters that train a small number of extra weights.', why: 'This is how you fine-tune big models on a home GPU.', res: ['LoRA (Hu et al., 2021)', 'QLoRA (Dettmers et al., 2023)', 'Unsloth and Axolotl documentation'], h: 10 },
+  { id: 'f4', t: 'Reinforcement learning basics', what: 'Agents, rewards, policies, policy gradients, value functions and PPO.', why: 'RLHF and reasoning training are reinforcement learning on language.', res: ['Reinforcement Learning: An Introduction (Sutton and Barto, free PDF)', 'OpenAI Spinning Up in Deep RL (free)'], h: 30 },
+  { id: 'f5', t: 'Preferences, reward models and RLHF', what: 'Collecting comparisons, training a reward model, and optimising the policy with PPO and a KL penalty.', why: 'This is how assistants learned to be helpful in ways that are hard to write down as examples.', res: ['Deep RL from Human Preferences (Christiano et al., 2017)', 'Nathan Lambert: The RLHF Book (free online)'], h: 15 },
+  { id: 'f6', t: 'Direct preference methods', what: 'DPO and its relatives, which learn from preferences without a separate reward model or RL loop.', why: 'Simpler and cheaper than PPO, so ideal for home-scale post-training.', res: ['Direct Preference Optimization (Rafailov et al., 2023)', 'Hugging Face TRL: DPOTrainer'], h: 8 },
+  { id: 'f7', t: 'Reasoning and RL from verifiable rewards', what: 'Training long chains of thought with rewards from checkable answers (maths, code, tests), GRPO, and test-time compute.', why: 'Much of the recent jump in Claude-class reasoning and coding comes from this.', res: ['DeepSeek-R1 (DeepSeek-AI, 2025)', 'DeepSeekMath (GRPO, Shao et al., 2024)', 'Let\'s Verify Step by Step (Lightman et al., 2023)'], h: 20 },
+  { id: 'f8', t: 'AI feedback and constitutions', what: 'Using a written set of principles and the model\'s own judgements to guide training.', why: 'Anthropic built Claude\'s values this way; it scales feedback without huge human labelling.', res: ['Constitutional AI: Harmlessness from AI Feedback (Bai et al., Anthropic, 2022)', 'Claude\'s Constitution (Anthropic, published online)'], h: 8 },
+  { id: 'f9', t: 'Distillation', what: 'Training a small model to imitate a bigger one\'s outputs or probabilities.', why: 'The most practical way to get strong behaviour into a model small enough for home. Check each model\'s licence and terms first.', res: ['Distilling the Knowledge in a Neural Network (Hinton et al., 2015)', 'DeepSeek-R1 report, distilled models section'], h: 8 },
+  { id: 'f10', t: 'Character, system prompts and behaviour', deep: true, what: 'Designing a model\'s personality, tone, honesty and refusals, and testing them.', why: 'Matching Claude is not only about capability but about judgement and character.', res: ['Anthropic: Claude\'s Character (blog, 2024)', 'Collective Constitutional AI (Anthropic, 2023)'], h: 6 }
+]},
+{ id: 'eval', t: 'Evaluation', c: '#63e6be', intro: 'You can only claim to match Claude if you can measure it. Evaluation is its own discipline.',
+  project: 'Build your own evaluation suite: 200 questions you write yourself across coding, maths, writing and judgement, scored automatically where possible, and track every model you train on it.',
+  items: [
+  { id: 'e1', t: 'Standard benchmarks', what: 'What MMLU, GPQA, MATH, AIME, HumanEval, SWE-bench, and agentic benchmarks actually test.', why: 'They are the common language for comparing your model with others.', res: ['Papers for each benchmark', 'Epoch AI Benchmarking Hub', 'Hugging Face Open LLM Leaderboard (archived)'], h: 10 },
+  { id: 'e2', t: 'Running evaluations', what: 'Evaluation harnesses, prompt formats, few-shot versus zero-shot, and pass@k.', why: 'Small format differences change scores a lot; you need a fixed, honest setup.', res: ['EleutherAI lm-evaluation-harness', 'UK AI Security Institute: Inspect (framework)'], h: 10 },
+  { id: 'e3', t: 'Contamination and benchmark gaming', what: 'Test questions leaking into training data, and models tuned to benchmarks.', why: 'Contamination makes models look better than they are, including yours.', res: ['Data Contamination: From Memorization to Exploitation (Magar and Schwartz, 2022)'], h: 6 },
+  { id: 'e4', t: 'Human and model-judged evaluation', what: 'Side-by-side ratings, Elo, LLM-as-a-judge and their biases.', why: 'Helpfulness and writing quality need judgement, not just answer keys.', res: ['Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng et al., 2023)'], h: 6 },
+  { id: 'e5', t: 'Hallucination and factuality', what: 'Measuring made-up facts, calibration, and when a model should say it does not know.', why: 'A private assistant you trust must know the limits of its knowledge.', res: ['TruthfulQA (Lin et al., 2021)', 'Language Models (Mostly) Know What They Know (Kadavath et al., Anthropic, 2022)'], h: 8, app: 'Verity' },
+  { id: 'e6', t: 'Your own evaluation suite', what: 'Writing private test sets that reflect what you actually use the model for.', why: 'Public benchmarks are saturated or contaminated; your own tasks are the real test of matching Claude for you.', res: ['Anthropic: Create strong empirical evaluations (documentation)', 'Hamel Husain: Your AI Product Needs Evals (blog)'], h: 15 }
+]},
+{ id: 'safe', t: 'Safety, alignment and security', c: '#ff6b6b', intro: 'A model as capable as Claude can cause real harm if it is careless, deceptive or easy to misuse. A private model is still your responsibility.',
+  project: 'Red-team your own fine-tuned model with 100 adversarial prompts (jailbreaks and prompt injections), measure how often it fails, fix it with more training data, and measure again.',
+  items: [
+  { id: 'z1', t: 'Why alignment matters', what: 'The core problems: specifying what we want, reward hacking, deception, and keeping capable systems under human control.', why: 'The more capable your model, the more these stop being theory.', res: ['BlueDot Impact: AI Safety Fundamentals courses (free)', 'Concrete Problems in AI Safety (Amodei et al., 2016)'], h: 20 },
+  { id: 'z2', t: 'Harmlessness without over-refusal', what: 'Training a model to decline genuinely harmful requests while still being helpful with the rest.', why: 'Getting this balance right is a large part of what makes Claude useful.', res: ['Training a Helpful and Harmless Assistant with RLHF (Bai et al., Anthropic, 2022)', 'XSTest (Rottger et al., 2023) for over-refusal'], h: 8 },
+  { id: 'z3', t: 'Red teaming and jailbreaks', what: 'Systematically trying to break a model, many-shot and other jailbreaks, and defences.', why: 'You find your model\'s weaknesses before someone else does.', res: ['Red Teaming Language Models to Reduce Harms (Ganguli et al., Anthropic, 2022)', 'Many-shot Jailbreaking (Anthropic, 2024)'], h: 8, app: 'Guardrail' },
+  { id: 'z4', t: 'Prompt injection and tool security', what: 'Untrusted text that tries to take over an agent, sandboxing, least privilege and confirmation steps.', why: 'The moment your model reads email or web pages and can act, this becomes the biggest risk.', res: ['OWASP Top 10 for Large Language Model Applications', 'Simon Willison\'s blog: prompt injection series'], h: 8, app: 'Guardrail' },
+  { id: 'z5', t: 'Interpretability', what: 'Looking inside models: circuits, superposition, probing and sparse autoencoders.', why: 'Understanding what a model has learned is the deepest way to check it is safe.', res: ['Transformer Circuits Thread (Anthropic, transformer-circuits.pub)', 'Toy Models of Superposition (Elhage et al., 2022)', 'Scaling Monosemanticity (Templeton et al., 2024)', 'Neel Nanda: TransformerLens and tutorials'], h: 25 },
+  { id: 'z6', t: 'Honesty and sycophancy', what: 'Models that tell users what they want to hear, and training for calibrated honesty.', why: 'A private assistant that flatters you is worse than none.', res: ['Towards Understanding Sycophancy in Language Models (Sharma et al., Anthropic, 2023)'], h: 5 },
+  { id: 'z7', t: 'Responsible release and use', what: 'Model cards, risk frameworks, and what not to share.', why: 'If you ever publish weights or apps, you decide who can use them and for what.', res: ['Model Cards for Model Reporting (Mitchell et al., 2019)', 'NIST AI Risk Management Framework', 'Australia\'s AI Ethics Principles (Department of Industry, Science and Resources)', 'Anthropic Responsible Scaling Policy'], h: 6 }
+]},
+{ id: 'inf', t: 'Inference and quantisation', c: '#4dabf7', intro: 'Making a model run fast in little memory. This is the part that decides what you can run on a home computer.',
+  project: 'Run the same open model at 16, 8 and 4 bits on your computer, measure tokens per second and quality on your own eval suite, then write a simple inference engine for your own small model in C.',
+  items: [
+  { id: 'i1', t: 'Decoding and sampling', what: 'Greedy, temperature, top-k, top-p, min-p, repetition penalties and beam search.', why: 'The same model feels very different with different sampling settings.', res: ['The Curious Case of Neural Text Degeneration (Holtzman et al., 2019)', 'Hugging Face: How to generate text (blog)'], h: 5 },
+  { id: 'i2', t: 'Memory maths for local models', what: 'Bytes per weight, KV cache size per token, and why memory bandwidth sets tokens per second.', why: 'Lets you work out in a minute whether a model fits and how fast it will be. Try the calculator in Reality check.', res: ['Transformer Inference Arithmetic (kipp.ly, blog)', 'How to Scale Your Model, inference chapter (Google DeepMind)'], h: 5 },
+  { id: 'i3', t: 'Quantisation', what: 'INT8 and INT4 weights, GPTQ, AWQ, GGUF k-quants, FP4 formats and quantisation-aware training.', why: 'A 4-bit model needs a quarter of the memory of a 16-bit one, with modest quality loss when done well.', res: ['GPTQ (Frantar et al., 2022)', 'AWQ (Lin et al., 2023)', 'llama.cpp quantisation documentation'], h: 15, app: 'BitScribe Learn' },
+  { id: 'i4', t: 'Inference engines', what: 'llama.cpp, vLLM, SGLang, MLX, ExLlamaV2 and TensorRT-LLM: how they work and when to use each.', why: 'You will run your model with one of these, or write your own.', res: ['llama.cpp (GitHub) source code', 'Efficient Memory Management for LLM Serving with PagedAttention (vLLM, Kwon et al., 2023)'], h: 15 },
+  { id: 'i5', t: 'Batching and serving', what: 'Continuous batching, paged KV cache, prefix caching and OpenAI-compatible APIs.', why: 'Needed once several apps or people use your model at once.', res: ['vLLM documentation', 'SGLang paper (Zheng et al., 2023)'], h: 8 },
+  { id: 'i6', t: 'Speculative decoding', what: 'A small draft model proposes tokens and the big model checks several at once.', why: 'Can make local generation two or three times faster with identical output.', res: ['Fast Inference from Transformers via Speculative Decoding (Leviathan et al., 2022)', 'EAGLE (Li et al., 2024)'], h: 6 },
+  { id: 'i7', t: 'Pruning and sparsity', deep: true, what: 'Removing weights or whole parts of the model, structured sparsity and expert offloading.', why: 'Another way to shrink a model to fit your hardware.', res: ['SparseGPT (Frantar and Alistarh, 2023)', 'Minitron: compact models by pruning and distillation (NVIDIA, 2024)'], h: 8 },
+  { id: 'i8', t: 'Write your own inference engine', what: 'Loading weights, a forward pass, KV cache and sampling in plain C, then speeding it up.', why: 'The best way to understand every byte and cycle of running a model.', res: ['Karpathy: llama2.c (GitHub)', 'bitnet.cpp (Microsoft, GitHub)'], h: 30, app: 'BitScribe Learn C Console and Ramble' }
+]},
+{ id: 'long', t: 'Long context and memory', c: '#ffd43b', intro: 'Claude can read whole books and codebases. Getting there needs efficient attention, retrieval and careful training.',
+  project: 'Build a private retrieval system over your own documents: chunk, embed and search them, feed the best passages to a local model, and measure whether answers improve.',
+  items: [
+  { id: 'c1', t: 'Stretching the context window', what: 'RoPE scaling, NTK-aware scaling, YaRN and long-context fine-tuning.', why: 'The standard way to extend a model from a few thousand to hundreds of thousands of tokens.', res: ['YaRN: Efficient Context Window Extension (Peng et al., 2023)', 'Extending Context Window via Positional Interpolation (Chen et al., 2023)'], h: 8 },
+  { id: 'c2', t: 'Efficient attention and new architectures', what: 'Sliding-window and sparse attention, linear attention, and state-space models like Mamba.', why: 'Full attention costs grow with the square of length; these keep long context affordable at home.', res: ['Mamba (Gu and Dao, 2023)', 'Longformer (Beltagy et al., 2020)', 'Native Sparse Attention (DeepSeek, 2025)'], h: 12 },
+  { id: 'c3', t: 'Retrieval-augmented generation', what: 'Embedding models, vector indexes, chunking, reranking and citing sources.', why: 'Gives a small private model access to far more knowledge than its weights hold.', res: ['Retrieval-Augmented Generation (Lewis et al., 2020)', 'Anthropic: Contextual Retrieval (blog, 2024)', 'Sentence Transformers documentation'], h: 12 },
+  { id: 'c4', t: 'Testing long context', what: 'Needle-in-a-haystack, RULER and real long-document tasks.', why: 'Many models claim long context but use it badly; you need to check.', res: ['RULER (Hsieh et al., 2024)', 'Lost in the Middle (Liu et al., 2023)'], h: 5 },
+  { id: 'c5', t: 'Memory across conversations', deep: true, what: 'Summaries, notes and retrieval so an assistant remembers you over time.', why: 'Part of what makes an assistant feel like Claude rather than a stateless chatbot.', res: ['MemGPT (Packer et al., 2023)', 'Generative Agents (Park et al., 2023)'], h: 6 }
+]},
+{ id: 'agent', t: 'Tool use and agents', c: '#69db7c', intro: 'Claude writes and runs code, searches, and uses tools to finish long tasks. This stage teaches the model and the software around it.',
+  project: 'Give your local model three tools (a calculator, a file reader and a sandboxed Python runner), build an agent loop, and measure how many of 30 multi-step tasks it finishes correctly.',
+  items: [
+  { id: 'o1', t: 'Function calling and structured output', what: 'Tool schemas, JSON output, constrained decoding with grammars.', why: 'Tools only work if the model reliably produces valid calls.', res: ['Toolformer (Schick et al., 2023)', 'llama.cpp grammars (GBNF) and Outlines (GitHub)'], h: 8 },
+  { id: 'o2', t: 'Agent loops', what: 'Reason, act, observe; planning, retries and stopping conditions.', why: 'The core pattern behind every agent.', res: ['ReAct (Yao et al., 2022)', 'Anthropic: Building Effective Agents (blog, December 2024)'], h: 8 },
+  { id: 'o3', t: 'Model Context Protocol', what: 'A standard way to connect models to tools and data sources.', why: 'Lets your private model reuse a large ecosystem of tool servers.', res: ['Model Context Protocol specification and SDKs (modelcontextprotocol.io)'], h: 6 },
+  { id: 'o4', t: 'Coding agents', what: 'Reading repositories, editing files, running tests and fixing failures.', why: 'Coding is one of Claude\'s strongest skills and one of the hardest to match.', res: ['SWE-bench (Jimenez et al., 2023)', 'SWE-agent (Yang et al., 2024)', 'OpenHands (GitHub)'], h: 15 },
+  { id: 'o5', t: 'Training models to use tools', what: 'Collecting tool-use trajectories and RL on agentic tasks.', why: 'Agent skill is trained, not only prompted.', res: ['Kimi K2 report (Moonshot AI, 2025), agentic data section', 'AgentTuning (Zeng et al., 2023)'], h: 10 },
+  { id: 'o6', t: 'Sandboxing and permissions', what: 'Containers, restricted file and network access, and asking the user before risky actions.', why: 'An agent on your own computer can delete files or leak data if it is not contained.', res: ['Docker and gVisor documentation', 'OWASP Top 10 for LLM Applications: excessive agency'], h: 6, app: 'Guardrail' },
+  { id: 'o7', t: 'Computer and browser use', deep: true, what: 'Models that read screenshots and control a mouse, keyboard or browser.', why: 'Lets an assistant use any app, at the cost of new risks.', res: ['Anthropic: Introducing computer use (2024)', 'OSWorld benchmark (Xie et al., 2024)'], h: 8 }
+]},
+{ id: 'mm', t: 'Multimodal', c: '#f783ac', intro: 'Claude reads images, charts and documents. A matching model needs vision and, ideally, speech.',
+  project: 'Connect a small vision encoder to your language model with a projection layer (LLaVA style), train it on image captions, and test it on your own photos and screenshots.',
+  items: [
+  { id: 'v1', t: 'Vision transformers', what: 'Splitting images into patches and processing them with a transformer.', why: 'Most vision encoders in multimodal models are ViTs.', res: ['An Image is Worth 16x16 Words (Dosovitskiy et al., 2020)'], h: 8, app: 'Ramble Vision' },
+  { id: 'v2', t: 'Contrastive image-text models', what: 'CLIP and SigLIP: learning images and text in one embedding space.', why: 'They give a language model its eyes.', res: ['CLIP (Radford et al., 2021)', 'SigLIP (Zhai et al., 2023)'], h: 8 },
+  { id: 'v3', t: 'Vision-language models', what: 'Connecting a vision encoder to an LLM and training on image-text data, documents and charts.', why: 'How models learn to read screenshots, diagrams and handwriting.', res: ['Visual Instruction Tuning (LLaVA, Liu et al., 2023)', 'Molmo and PixMo (AI2, 2024)'], h: 12, app: 'NeuroForge' },
+  { id: 'v4', t: 'Speech in and out', what: 'Speech recognition (Whisper) and text-to-speech.', why: 'Lets you talk to your private AI.', res: ['Robust Speech Recognition via Large-Scale Weak Supervision (Whisper, Radford et al., 2022)', 'whisper.cpp (GitHub)'], h: 8 },
+  { id: 'v5', t: 'Documents and OCR', what: 'PDF parsing, layout, tables and reading text from images.', why: 'Much of real work is documents.', res: ['Nougat (Blecher et al., 2023)', 'olmOCR (AI2, 2025)'], h: 5 },
+  { id: 'v6', t: 'Video and image generation', deep: true, what: 'Diffusion models and video understanding.', why: 'Not part of Claude, but useful if you want your AI to make pictures.', res: ['Denoising Diffusion Probabilistic Models (Ho et al., 2020)', 'Stable Diffusion (Rombach et al., 2022)'], h: 15 }
+]},
+{ id: 'home', t: 'Running it at home', c: '#ffa94d', intro: 'Putting it all together on your own computer: private, offline, reliable.',
+  project: 'Set up a fully offline assistant on your home computer: a local model served through an API, a chat app, retrieval over your own files and two safe tools, with nothing leaving the house.',
+  items: [
+  { id: 'h1', t: 'Choosing hardware', what: 'GPU memory versus unified memory, memory bandwidth, multi-GPU, power supply, cooling and noise.', why: 'Memory size decides which models fit; bandwidth decides speed. See Reality check for today\'s options.', res: ['Tim Dettmers: Which GPU(s) to Get for Deep Learning (blog)', 'llama.cpp performance discussions (GitHub)'], h: 8 },
+  { id: 'h2', t: 'The software stack', what: 'Linux, GPU drivers, CUDA or ROCm, Python environments and containers.', why: 'Most home AI problems are driver and version problems.', res: ['NVIDIA CUDA installation guide for Linux', 'Docker with NVIDIA Container Toolkit'], h: 8 },
+  { id: 'h3', t: 'Serving your model', what: 'Running llama.cpp server or vLLM with an OpenAI-compatible API, and keeping it running.', why: 'Lets every app on your network use your private model.', res: ['llama.cpp server documentation', 'vLLM documentation'], h: 6 },
+  { id: 'h4', t: 'A chat app of your own', what: 'A desktop or phone app with conversations, files, tools and memory.', why: 'The experience of Claude is the app as well as the model.', res: ['Open WebUI (GitHub)', 'Your own offline LLM desktop app'], h: 15 },
+  { id: 'h5', t: 'Fine-tuning at home', what: 'LoRA and QLoRA training on your own hardware with Unsloth or Axolotl.', why: 'Lets you shape a model to your needs privately.', res: ['Unsloth documentation and notebooks', 'Axolotl documentation'], h: 10 },
+  { id: 'h6', t: 'Privacy and offline operation', what: 'Blocking network access, local-only storage, encrypting disks and backups.', why: 'The point of a private AI is that your data never leaves your control.', res: ['Your operating system\'s firewall documentation', 'LUKS disk encryption (Linux)'], h: 5 },
+  { id: 'h7', t: 'Power, heat and running costs', what: 'Measuring watts, electricity cost per hour and per training run, and keeping hardware healthy.', why: 'A long training run on a big GPU uses real electricity; the calculator in Reality check estimates it.', res: ['Your electricity retailer\'s tariff', 'A plug-in power meter'], h: 3 }
+]},
+{ id: 'cap', t: 'Research skills and capstones', c: '#9775fa', intro: 'Matching a frontier model is a research project that never quite ends. These skills keep you improving after the roadmap is done.',
+  project: 'The final capstone: build your own assistant end to end. Pretrain a small base model yourself, or start from open weights, post-train it with your own data, evaluate it on your own suite against the best open model your computer can run, and write up what you learned.',
+  items: [
+  { id: 'k1', t: 'Reading papers', what: 'Finding papers on arXiv, reading them in passes, and reproducing key results.', why: 'Most of what you need next will only exist in papers.', res: ['How to Read a Paper (S. Keshav)', 'arXiv cs.CL and cs.LG', 'Hugging Face Daily Papers'], h: 10 },
+  { id: 'k2', t: 'Experiment tracking', what: 'Logging every run, config and result with tools like Weights and Biases, MLflow or TensorBoard.', why: 'Without records you will repeat failed experiments.', res: ['Weights and Biases documentation', 'TensorBoard documentation'], h: 4 },
+  { id: 'k3', t: 'Following the field', what: 'Tracking new models, compute trends and hardware.', why: 'The field changes monthly; your plan should too.', res: ['Epoch AI (data and reports)', 'Interconnects (Nathan Lambert, newsletter)', 'Simon Willison\'s blog'], h: 10 },
+  { id: 'k4', t: 'Community', what: 'Open-source groups where people train and share models.', why: 'You will learn faster with others and find collaborators for runs bigger than home.', res: ['EleutherAI Discord', 'GPU MODE Discord', 'Hugging Face forums'], h: 5 },
+  { id: 'k5', t: 'Capstone: train a small chat model from scratch', what: 'Tokeniser, pretraining, fine-tuning and a chat interface, all yours, nanochat-sized.', why: 'Proves you can build the whole stack, even if small.', res: ['nanochat (Karpathy, 2025)', 'Crawl to Checkpoint 3D'], h: 60, app: 'Crawl to Checkpoint 3D' },
+  { id: 'k6', t: 'Capstone: your own assistant on open weights', what: 'Pick the strongest open model your computer runs, post-train it, give it tools and memory, and evaluate it.', why: 'The realistic path to a private Claude-like assistant at home.', res: ['The stages above', 'Your own evaluation suite'], h: 80 },
+  { id: 'k7', t: 'Capstone: write it up', what: 'A report of what you built, how it compares, and what you would do with more compute.', why: 'Writing it down sharpens your understanding and helps the next person.', res: ['Distill: Research Debt (Olah and Carter, 2017)'], h: 10 }
+]}
+];
+
+</script>
+<script>
+// Scalar to Frontier: the reality check. Every figure has its source and the date it was published or checked.
+'use strict';
+const CHECKED = '30 December 2026';
+const FACTS = [
+  { k: 'Claude itself', v: 'Not published', d: 'Anthropic does not publish the size, training data or training compute of its Claude models, so any comparison has to use public open models and public trend estimates as stand-ins.', src: 'Anthropic model documentation (no figures given), checked ' + CHECKED },
+  { k: 'Frontier training compute', v: 'About 5x more every year', d: 'Compute used to train frontier models has grown about 5 times a year since 2020, doubling roughly every 5.2 months. The cost of frontier training runs has grown about 3.5 times a year.', src: 'Epoch AI, Trends in AI: compute, updated 5 November 2026' },
+  { k: 'Largest AI data centre', v: 'About 1.5 million H100-equivalents', d: 'The largest known AI data centre, Colossus 2 in Memphis, has an estimated capacity of about 1.5 million H100-class GPUs. A home computer has one, or a few.', src: 'Epoch AI, Trends in AI, updated 5 November 2026' },
+  { k: 'A public frontier-scale run', v: '3.8 x 10^25 FLOP', d: 'Meta\'s Llama 3.1 405B was pretrained with about 3.8 x 10^25 floating-point operations on 15.6 trillion tokens, using up to 16,000 H100 GPUs at 38 to 43% utilisation. This is the best documented open model of its class.', src: 'The Llama 3 Herd of Models, Meta, July 2024' },
+  { k: 'An efficient frontier-class open model', v: '2.788 million GPU hours', d: 'DeepSeek-V3 (671 billion parameters, 37 billion active per token) was trained on 14.8 trillion tokens using about 2.788 million H800 GPU hours. At an assumed US$2 per GPU hour that is about US$5.6 million for the final run alone, not counting research, failed runs, data or staff.', src: 'DeepSeek-V3 Technical Report, December 2024 (the dollar figure is this app\'s arithmetic at US$2 per hour)' },
+  { k: 'A small chat model from scratch', v: 'About US$100', d: 'Andrej Karpathy\'s nanochat trains a 560 million parameter ChatGPT-style model end to end (tokeniser, pretraining, fine-tuning) in about 4 hours on a rented 8 x H100 machine for about US$92. It is a great learning model, far below Claude.', src: 'nanochat announcement, GitHub, 13 October 2025' },
+  { k: 'Best model on one gaming GPU', v: '6 to 12 months behind the frontier', d: 'Open models that fit on a single RTX 5090 matched the best AI of 6 to 12 months earlier on benchmarks. Epoch warns that small models are often tuned to benchmarks, so the real gap may be longer.', src: 'Epoch AI data insight, 15 August 2025' },
+  { k: 'Laptop-sized open models', v: 'About 11 months behind', d: 'Open models under 40 billion parameters that run on a 48 GB laptop matched frontier cloud models about 11.2 months later on average (90% range 9.8 to 12.2). The gap is shorter for coding and STEM reasoning (about 5 to 7 months) and much longer for factual recall (about 28 months).', src: 'Epoch AI finding reported by Dealroom, 24 December 2026' },
+  { k: 'Open models you can download', v: 'o4-mini class on 80 GB', d: 'OpenAI\'s open-weight gpt-oss-120b (117 billion parameters, 5.1 billion active) runs in 80 GB of memory and nearly matches o4-mini on core reasoning benchmarks; gpt-oss-20b needs 16 GB.', src: 'OpenAI, Introducing gpt-oss, 5 August 2025' }
+];
+const DEVICES = [
+  { id: 'r5090', t: 'NVIDIA GeForce RTX 5090', mem: 32, bw: 1792, tf: 209, w: 575, note: '32 GB GDDR7, 1,792 GB/s, 575 W, launch price US$1,999. About 209 TFLOPS dense BF16 is this app\'s estimate from NVIDIA\'s 3,352 FP4 sparse AI TOPS divided by 16.', src: 'NVIDIA product page (checked 29 December 2026); Tom\'s Hardware review, 23 January 2025' },
+  { id: 'spark', t: 'NVIDIA DGX Spark', mem: 128, bw: 273, tf: 62, w: 240, note: '128 GB unified memory at 273 GB/s, up to 1 petaFLOP FP4 with sparsity, US$3,999. NVIDIA says it runs models up to 200 billion parameters and fine-tunes up to 70 billion. About 62 TFLOPS BF16 and 240 W are this app\'s rough estimates.', src: 'NVIDIA DGX Spark page (checked 30 December 2026); Tom\'s Hardware, 14 October 2025' },
+  { id: 'm3u', t: 'Apple Mac Studio, M3 Ultra', mem: 512, bw: 819, tf: 28, w: 270, note: 'Up to 512 GB unified memory at over 800 GB/s. Apple says it can hold models of more than 600 billion parameters in memory. TFLOPS and watts are this app\'s rough estimates.', src: 'Apple Newsroom, 5 March 2025' },
+  { id: 'custom', t: 'Your own numbers', mem: 48, bw: 500, tf: 100, w: 400, note: 'Type in the figures for any computer, including what you expect to own in a few years.', src: '' }
+];
+const RUNS = [
+  { id: 'nano', t: 'nanochat-size model (0.56 B parameters, 11 B tokens)', p: 0.56, n: 11 },
+  { id: 'onebn', t: 'Small useful model (1 B parameters, 20 B tokens)', p: 1, n: 20 },
+  { id: 'eight', t: 'Llama-3-8B-like (8 B parameters, 15 T tokens)', p: 8, n: 15000 },
+  { id: 'dsv3', t: 'DeepSeek-V3-like (37 B active, 14.8 T tokens)', p: 37, n: 14800 },
+  { id: 'l405', t: 'Llama-3.1-405B-like (405 B parameters, 15.6 T tokens)', p: 405, n: 15600 },
+  { id: 'mine', t: 'Your own', p: 3, n: 60 }
+];
+const ROUTES = [
+  { t: 'Route 1: from scratch, entirely at home', v: 'Realistic: small models', d: 'Everything is yours: tokeniser, data, pretraining, post-training. With one strong home GPU, models of about 0.1 to 3 billion parameters on tens of billions of tokens take days to months. They can be good at narrow tasks but will be far below Claude. Doing this is how you learn the whole stack, and it is the honest meaning of "from scratch".' },
+  { t: 'Route 2: train in the cloud, run at home', v: 'Possible, but costly', d: 'You design and pretrain a model on rented GPUs, then run it privately at home. A model in the tens of billions of parameters trained on trillions of tokens costs from tens of thousands to millions of dollars of rented compute. Frontier labs also spend far more on research, data and failed runs than on the final run.' },
+  { t: 'Route 3: build on open weights, run at home', v: 'The realistic path to Claude-like', d: 'Start from the best open model your computer can run, then post-train, distil, add tools, retrieval and memory, and evaluate it yourself. Every skill on this roadmap still applies. Going by Epoch AI\'s 2025 and 2026 findings, models that run on home hardware have been about 6 to 12 months behind the frontier, so a few years from now a home computer may well run something with roughly today\'s Claude-level ability on many tasks, though not newer frontier models.' }
+];
+const VERDICT = 'Matching today\'s Claude with a model you pretrain yourself, entirely on a home computer, is not realistic in a few years: the compute gap is a factor of millions, and frontier compute keeps growing about 5 times a year. Running a private model with roughly today\'s Claude-level ability on a home computer in a few years is plausible, because downloadable models have stayed within about a year of the frontier. The best plan is to learn the whole stack on small models of your own, and to build your private assistant on open weights. Treat any forecast as uncertain; these figures were checked on ' + CHECKED + '.';
+// Training time: compute = 6 x N x D; time = compute / (devices x TFLOPS x 1e12 x utilisation).
+function trainEstimate(paramsB, tokensB, tflops, devices, util, watts, tariff) {
+  const flop = 6 * paramsB * 1e9 * tokensB * 1e9;
+  const rate = devices * tflops * 1e12 * util;
+  const sec = flop / rate;
+  const kwh = devices * watts * 1.3 / 1000 * sec / 3600; // 1.3 = rest of the computer
+  return { flop, sec, kwh, cost: kwh * tariff };
+}
+// Running a model: memory = weights + KV cache; speed = bandwidth / bytes read per token (active weights).
+function runEstimate(totalB, activeB, bits, ctxK, layers, kvHeads, headDim, memGB, bwGB) {
+  const weights = totalB * 1e9 * bits / 8 / 1e9;
+  const kv = 2 * layers * kvHeads * headDim * 2 * ctxK * 1024 / 1e9; // keys and values in 16-bit
+  const need = weights * 1.05 + kv + 1;
+  const tps = bwGB / (activeB * 1e9 * bits / 8 / 1e9 + kv / 2) * 0.5; // each token reads the active weights and, on average, half the cache
+  return { weights, kv, need, fits: need <= memGB * 0.92, tps };
+}
+function humanTime(sec) {
+  if (!isFinite(sec)) return 'forever';
+  if (sec < 120) return Math.round(sec) + ' seconds';
+  if (sec < 7200) return Math.round(sec / 60) + ' minutes';
+  if (sec < 172800) return (sec / 3600).toFixed(1) + ' hours';
+  if (sec < 86400 * 120) return (sec / 86400).toFixed(1) + ' days';
+  const y = sec / (86400 * 365.25);
+  if (y < 2) return (sec / (86400 * 30.44)).toFixed(1) + ' months';
+  if (y < 1e4) return Math.round(y).toLocaleString('en-AU') + ' years';
+  return y.toExponential(1).replace('e+', ' x 10^') + ' years';
+}
+function sci(x) { if (x < 1e6) return Math.round(x).toLocaleString('en-AU'); const e = Math.floor(Math.log10(x)); return (x / Math.pow(10, e)).toFixed(1) + ' x 10^' + e; }
+
+</script>
+<script>
+// Scalar to Frontier: the 3D map. A mountain with a spiral path from the foothills (maths) to the summit (frontier).
+// Each stage is a beacon on the path that fills and glows as you tick its items. Drag to turn, pinch or scroll to zoom, tap a beacon.
+'use strict';
+const MAP = { yaw: 0.6, pitch: 0.3, zoom: 1, auto: true, sel: -1, cv: null, raf: 0, pts: [], drag: null, last: 0 };
+function mountR(h, a) { return (3.9 * (1 - h) * (1 - h * 0.1) + 0.05) * (1 + 0.06 * Math.sin(a * 5 + h * 7)); }
+function mountY(h) { return -1.75 + h * 5.4; }
+function mapNodes() {
+  const n = ROADMAP.length, out = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1), ang = t * Math.PI * 2 * 2.6, h = 0.03 + t * 0.9, y = mountY(h), r = mountR(h, ang) + 0.22;
+    out.push({ x: Math.cos(ang) * r, y, z: Math.sin(ang) * r, t, ang, h });
+  }
+  return out;
+}
+function mapProject(p, w, h) {
+  const cy = Math.cos(MAP.yaw), sy = Math.sin(MAP.yaw), cp = Math.cos(MAP.pitch), sp = Math.sin(MAP.pitch);
+  let x = p.x * cy - p.z * sy, z = p.x * sy + p.z * cy, y = p.y - 1.2;
+  const y2 = y * cp - z * sp, z2 = y * sp + z * cp; z = z2 + 11 / MAP.zoom; y = y2;
+  const f = Math.min(w, h) * 1.22 / z;
+  return { sx: w / 2 + x * f, sy: h * 0.6 - y * f, s: f, z };
+}
+function mapDraw() {
+  const cv = MAP.cv; if (!cv || !cv.isConnected) { MAP.raf = 0; return; }
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const dark = document.documentElement.dataset.theme === 'dark', now = performance.now();
+  if (MAP.auto && !MAP.drag) MAP.yaw += (now - (MAP.last || now)) * 0.00008; MAP.last = now;
+  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, dark ? '#0b1020' : '#dbeafe'); sky.addColorStop(1, dark ? '#1a1f35' : '#f8fafc');
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  // stars or clouds
+  if (dark) { for (let i = 0; i < 70; i++) { const x = (((i * 0.6180339) % 1) * W + MAP.yaw * 12 * (i % 3 + 1)) % W, y = ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * H * 0.55; g.fillStyle = 'rgba(255,255,255,' + (0.3 + (i % 5) * 0.12) + ')'; g.beginPath(); g.arc(x < 0 ? x + W : x, y, 0.8 + (i % 3) * 0.5, 0, 7); g.fill(); } }
+  else { for (let i = 0; i < 5; i++) { const cx = ((((i * 0.37 + 0.1) % 1) * W + MAP.yaw * 18 * (1 + i % 2)) % (W + 160)) - 80, cy = H * (0.08 + (i % 3) * 0.09), k = 18 + (i % 3) * 8; g.fillStyle = 'rgba(255,255,255,0.75)'; g.beginPath(); g.ellipse(cx, cy, k * 2.2, k * 0.8, 0, 0, 7); g.ellipse(cx - k, cy + 2, k * 1.2, k * 0.7, 0, 0, 7); g.ellipse(cx + k * 0.9, cy - k * 0.35, k * 1.1, k * 0.85, 0, 0, 7); g.fill(); } }
+  // ground rings
+  g.lineWidth = 1;
+  for (let r = 1; r <= 6; r++) {
+    g.beginPath();
+    for (let k = 0; k <= 64; k++) { const a = k / 64 * Math.PI * 2, q = mapProject({ x: Math.cos(a) * r * 0.9, y: -1.75, z: Math.sin(a) * r * 0.9 }, W, H); k ? g.lineTo(q.sx, q.sy) : g.moveTo(q.sx, q.sy); }
+    g.strokeStyle = dark ? 'rgba(120,140,200,0.18)' : 'rgba(60,90,140,0.15)'; g.stroke();
+  }
+  // mountain: shaded triangles of a cone, back to front
+  const tris = [], seg = 40, rings = 14;
+  for (let j = 0; j < rings; j++) for (let k = 0; k < seg; k++) {
+    const h0 = j / rings, h1 = (j + 1) / rings, a0 = k / seg * Math.PI * 2, a1 = (k + 1) / seg * Math.PI * 2;
+    const P = [[a0, h0], [a1, h0], [a1, h1], [a0, h1]].map(([a, h]) => ({ x: Math.cos(a) * mountR(h, a), y: mountY(h), z: Math.sin(a) * mountR(h, a) }));
+    const nx = Math.cos((a0 + a1) / 2), nz = Math.sin((a0 + a1) / 2), light = Math.max(0.15, 0.55 + 0.45 * (nx * 0.6 - nz * 0.5));
+    const Q = P.map(p => mapProject(p, W, H)); tris.push({ Q, z: (Q[0].z + Q[2].z) / 2, light, h: h0 });
+  }
+  const items = [];
+  for (const t of tris) {
+    const snow = t.h > 0.7, base = snow ? [235, 240, 250] : dark ? [52, 74, 110] : [112, 156, 132];
+    const c = base.map(v => Math.min(255, Math.round(v * (0.55 + t.light * 0.55))));
+    items.push({ z: t.z + 0.15, draw: () => { g.fillStyle = 'rgb(' + c.join(',') + ')'; g.strokeStyle = g.fillStyle; g.lineWidth = 0.6; g.beginPath(); t.Q.forEach((q, i) => i ? g.lineTo(q.sx, q.sy) : g.moveTo(q.sx, q.sy)); g.closePath(); g.fill(); g.stroke(); } });
+  }
+  // path and beacons, in depth order
+  const nodes = mapNodes(), proj = nodes.map(p => mapProject(p, W, H)), prog = ROADMAP.map(stageProgress), nxt = nextUp(), nsi = nxt ? nxt.si : -1;
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const steps = 10;
+    for (let s = 0; s < steps; s++) {
+      const a = nodes[i], b = nodes[i + 1], u0 = s / steps, u1 = (s + 1) / steps;
+      const L = (u) => { const h = a.h + (b.h - a.h) * u, an = a.ang + (b.ang - a.ang) * u, r = mountR(h, an) + 0.06; return { x: Math.cos(an) * r, y: mountY(h), z: Math.sin(an) * r }; };
+      const q0 = mapProject(L(u0), W, H), q1 = mapProject(L(u1), W, H);
+      items.push({ z: (q0.z + q1.z) / 2 - 0.05, draw: () => { g.strokeStyle = prog[i] >= 1 ? '#fcc419' : dark ? 'rgba(220,230,255,0.55)' : 'rgba(40,50,80,0.5)'; g.lineWidth = Math.max(1.5, q0.s * 0.05); g.setLineDash(prog[i] >= 1 ? [] : [4, 4]); g.beginPath(); g.moveTo(q0.sx, q0.sy); g.lineTo(q1.sx, q1.sy); g.stroke(); g.setLineDash([]); } });
+    }
+  }
+  MAP.pts = [];
+  proj.forEach((q, i) => {
+    const st = ROADMAP[i], p = prog[i], r = Math.max(7, q.s * 0.22);
+    MAP.pts.push({ x: q.sx, y: q.sy, r: r + 8, i });
+    items.push({ z: q.z - 0.12, draw: () => {
+      if (p > 0) { const gl = g.createRadialGradient(q.sx, q.sy, 0, q.sx, q.sy, r * 2.6); gl.addColorStop(0, st.c + 'aa'); gl.addColorStop(1, st.c + '00'); g.fillStyle = gl; g.beginPath(); g.arc(q.sx, q.sy, r * 2.6, 0, 7); g.fill(); }
+      g.fillStyle = dark ? '#111827' : '#ffffff'; g.beginPath(); g.arc(q.sx, q.sy, r, 0, 7); g.fill();
+      g.fillStyle = st.c; g.beginPath(); g.moveTo(q.sx, q.sy); g.arc(q.sx, q.sy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p); g.closePath(); g.fill();
+      g.lineWidth = MAP.sel === i ? 3 : 1.5; g.strokeStyle = MAP.sel === i ? '#fcc419' : dark ? '#e5e7eb' : '#1f2937'; g.beginPath(); g.arc(q.sx, q.sy, r, 0, 7); g.stroke();
+      g.fillStyle = dark ? '#f9fafb' : '#111827'; g.font = '600 ' + Math.max(10, Math.min(15, r * 0.95)) + 'px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(String(i + 1), q.sx, q.sy + 0.5);
+      if (MAP.sel === i || (MAP.sel < 0 && i === nsi)) { g.font = '500 ' + Math.max(10, Math.min(13, r * 0.7)) + 'px system-ui, sans-serif'; g.fillStyle = dark ? 'rgba(249,250,251,0.9)' : 'rgba(17,24,39,0.85)'; g.fillText(st.t, q.sx, q.sy - r - 10); }
+    } });
+  });
+  // summit flag
+  const top = mapProject({ x: 0, y: mountY(0.99), z: 0 }, W, H), pole = mapProject({ x: 0, y: mountY(0.99) + 0.9, z: 0 }, W, H), all = overallProgress();
+  items.push({ z: top.z - 0.5, draw: () => { g.strokeStyle = dark ? '#e5e7eb' : '#374151'; g.lineWidth = 2; g.beginPath(); g.moveTo(top.sx, top.sy); g.lineTo(pole.sx, pole.sy); g.stroke(); g.fillStyle = all >= 1 ? '#fcc419' : '#ff6b6b'; g.beginPath(); g.moveTo(pole.sx, pole.sy); g.lineTo(pole.sx + 26, pole.sy + 8); g.lineTo(pole.sx, pole.sy + 16); g.fill(); g.fillStyle = dark ? '#f9fafb' : '#111827'; g.font = '700 13px system-ui, sans-serif'; g.textAlign = 'left'; g.fillText('Frontier', pole.sx + 30, pole.sy + 8); } });
+  items.sort((a, b) => b.z - a.z).forEach(o => o.draw());
+  MAP.raf = requestAnimationFrame(mapDraw);
+}
+function mapAttach(cv, onPick) {
+  MAP.cv = cv; const pointers = new Map(); let pinch0 = 0, zoom0 = 1, moved = 0;
+  cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); MAP.drag = { x: e.clientX, y: e.clientY }; moved = 0; MAP.auto = false;
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = MAP.zoom; } });
+  cv.addEventListener('pointermove', (e) => { if (!pointers.has(e.pointerId)) return; pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0) MAP.zoom = Math.max(0.55, Math.min(2.6, zoom0 * d / pinch0)); moved += 10; return; }
+    if (!MAP.drag) return; const dx = e.clientX - MAP.drag.x, dy = e.clientY - MAP.drag.y; moved += Math.abs(dx) + Math.abs(dy);
+    MAP.yaw -= dx * 0.008; MAP.pitch = Math.max(-0.1, Math.min(1.25, MAP.pitch + dy * 0.006)); MAP.drag = { x: e.clientX, y: e.clientY }; });
+  const up = (e) => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch0 = 0;
+    if (pointers.size === 0) { MAP.drag = null; if (moved < 8) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, bd = 1e9; for (const p of MAP.pts) { const d = Math.hypot(p.x - x, p.y - y); if (d < p.r && d < bd) { bd = d; best = p.i; } } MAP.sel = best; onPick(best); } } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', (e) => { e.preventDefault(); MAP.zoom = Math.max(0.55, Math.min(2.6, MAP.zoom * Math.exp(-e.deltaY * 0.001))); }, { passive: false });
+  cv.addEventListener('dblclick', () => { MAP.yaw = 0.6; MAP.pitch = 0.3; MAP.zoom = 1; MAP.auto = true; });
+  if (!MAP.raf) MAP.raf = requestAnimationFrame(mapDraw);
+}
+
+</script>
+<script>
+// Scalar to Frontier: the app. Roadmap (tick items off), 3D map, Reality check (honest numbers and calculators), Progress, Settings.
+'use strict';
+const APP_VERSION = '1.0.0';
+const KEY = 'scalar-to-frontier.v1';
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ALL = []; ROADMAP.forEach((s, si) => s.items.forEach(it => ALL.push(Object.assign(it, { stage: s.id, si }))));
+const BYID = Object.fromEntries(ALL.map(i => [i.id, i]));
+let S = load();
+function fresh() { return { v: 1, done: {}, proj: {}, notes: {}, log: [], open: {}, settings: { theme: matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', deep: true, filter: 'all', hpw: 10 }, tab: 'road', calc: {} }; }
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) { const f = fresh(); return Object.assign(f, s, { settings: Object.assign(f.settings, s.settings || {}) }); } } catch (e) { }
+  return fresh();
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save progress on this device'); } }
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); }
+function visible(it) { return S.settings.deep || !it.deep; }
+function stageItems(st) { return st.items.filter(visible); }
+function stageProgress(st) { const its = stageItems(st); const n = its.length + 1, d = its.filter(i => S.done[i.id]).length + (S.proj[st.id] ? 1 : 0); return n ? d / n : 0; }
+function overallProgress() { let n = 0, d = 0; ROADMAP.forEach(st => { const its = stageItems(st); n += its.length + 1; d += its.filter(i => S.done[i.id]).length + (S.proj[st.id] ? 1 : 0); }); return n ? d / n : 0; }
+function hours() { let tot = 0, done = 0; ALL.filter(visible).forEach(i => { tot += i.h; if (S.done[i.id]) done += i.h; }); return { tot, done }; }
+function nextUp() { for (const st of ROADMAP) { for (const it of stageItems(st)) if (!S.done[it.id]) return it; } return null; }
+function setDone(id, on) {
+  if (on) { S.done[id] = Date.now(); S.log.push([Date.now(), id]); } else { delete S.done[id]; S.log.push([Date.now(), '-' + id]); }
+  if (S.log.length > 4000) S.log = S.log.slice(-4000); save();
+}
+function applyLook() { document.documentElement.dataset.theme = S.settings.theme; $('#btn-theme').textContent = S.settings.theme === 'dark' ? '☀' : '☾'; try { window.BitScribeApp && BitScribeApp.setDark(S.settings.theme === 'dark'); } catch (e) { } }
+function header() {
+  const p = overallProgress(); $('#prog').style.width = (p * 100).toFixed(1) + '%'; $('#pct').textContent = Math.round(p * 100) + '%';
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
+}
+function show(tab) { S.tab = tab; save(); render(); window.scrollTo(0, 0); }
+function render() { header(); ({ road: viewRoad, map: viewMap, real: viewReal, prog: viewProg, set: viewSet })[S.tab](); }
+// ---------- Roadmap ----------
+function ring(p, size, col) {
+  const r = size / 2 - 7, c = 2 * Math.PI * r;
+  return '<svg class="ring" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '"><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" class="rbg"/><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" class="rfg" style="stroke:' + col + (p > 0 ? '' : ';display:none') + '" stroke-dasharray="' + (c * p).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle">' + Math.round(p * 100) + '%</text></svg>';
+}
+function itemHTML(it, q) {
+  const open = S.open[it.id], done = !!S.done[it.id];
+  return '<li class="item' + (done ? ' done' : '') + (open ? ' open' : '') + '" data-id="' + it.id + '">' +
+    '<div class="irow"><label class="chk"><input type="checkbox" data-tick="' + it.id + '"' + (done ? ' checked' : '') + ' aria-label="Done: ' + esc(it.t) + '"><span></span></label>' +
+    '<button class="ititle" data-tog="' + it.id + '">' + hl(it.t, q) + (it.deep ? ' <span class="tag">optional</span>' : '') + '<span class="hrs">' + it.h + ' h</span></button></div>' +
+    (open ? '<div class="idet"><p><b>What it is.</b> ' + hl(it.what, q) + '</p><p><b>Why it matters.</b> ' + hl(it.why, q) + '</p>' +
+      '<p><b>Learn it from</b></p><ul class="res">' + it.res.map(r => '<li>' + hl(r, q) + '</li>').join('') + '</ul>' +
+      (it.app ? '<p class="app">▶ Practise it in your own app: <b>' + esc(it.app) + '</b></p>' : '') +
+      '<label class="note">Your notes<textarea data-note="' + it.id + '" rows="2" placeholder="Links, what you learned, what to revisit">' + esc(S.notes[it.id] || '') + '</textarea></label>' +
+      (done ? '<p class="when">Ticked on ' + new Date(S.done[it.id]).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }) + '</p>' : '') + '</div>' : '') + '</li>';
+}
+function hl(t, q) { const e = esc(t); if (!q) return e; const i = e.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? e : e.slice(0, i) + '<mark>' + e.slice(i, i + q.length) + '</mark>' + e.slice(i + q.length); }
+function matches(it, q) { if (!q) return true; q = q.toLowerCase(); return [it.t, it.what, it.why, it.app || '', ...it.res].some(x => x.toLowerCase().includes(q)); }
+function viewRoad() {
+  const q = (S.q || '').trim(), f = S.settings.filter, p = overallProgress(), h = hours(), nx = nextUp();
+  const doneN = ALL.filter(i => visible(i) && S.done[i.id]).length, totN = ALL.filter(visible).length;
+  let html = '<section class="hero"><div class="hl">' + ring(p, 104, '#fcc419') + '</div><div class="hr"><h1>From scalar to frontier</h1>' +
+    '<p>Everything to learn, in order, to one day build a private AI that matches today\'s Claude on your own computer. ' + ROADMAP.length + ' stages, ' + totN + ' skills, ' + ROADMAP.length + ' projects.</p>' +
+    '<p class="sm"><b>' + doneN + '</b> of ' + totN + ' skills ticked · <b>' + h.done.toLocaleString('en-AU') + '</b> of about ' + h.tot.toLocaleString('en-AU') + ' hours · <a href="#" data-go="real">Is this realistic?</a></p>' +
+    (nx ? '<button class="next" data-jump="' + nx.id + '">Next up: ' + esc(nx.t) + ' <span>Stage ' + (nx.si + 1) + '</span></button>' : '<p class="win">Every skill ticked. Time for the capstones.</p>') + '</div></section>' +
+    '<div class="tools"><input id="q" type="search" placeholder="Search skills, books, papers…" value="' + esc(q) + '">' +
+    '<div class="seg">' + [['all', 'All'], ['todo', 'To do'], ['done', 'Done']].map(([k, t]) => '<button data-filter="' + k + '"' + (f === k ? ' class="on"' : '') + '>' + t + '</button>').join('') + '</div>' +
+    '<button class="lnk" id="openall">' + (ROADMAP.every(s => S.open[s.id]) ? 'Close all' : 'Open all') + '</button></div><ol class="stages">';
+  ROADMAP.forEach((st, si) => {
+    const its = stageItems(st).filter(it => matches(it, q) && (f === 'all' || (f === 'done') === !!S.done[it.id]));
+    const projHit = matches({ t: st.project, what: '', why: '', res: [] }, q);
+    if (q && !its.length && !projHit && !st.t.toLowerCase().includes(q.toLowerCase())) return;
+    const pr = stageProgress(st), all = stageItems(st), dn = all.filter(i => S.done[i.id]).length, open = S.open[st.id] || !!q;
+    html += '<li class="stage' + (open ? ' open' : '') + (pr >= 1 ? ' full' : '') + '" id="st-' + st.id + '" style="--c:' + st.c + '"><button class="shead" data-stage="' + st.id + '"><span class="num">' + (si + 1) + '</span><span class="st"><b>' + hl(st.t, q) + '</b><span class="bar"><i style="width:' + (pr * 100).toFixed(1) + '%"></i></span></span><span class="cnt">' + dn + '/' + all.length + (S.proj[st.id] ? ' ★' : '') + '</span><span class="chev">›</span></button>';
+    if (open) {
+      html += '<div class="sbody"><p class="intro">' + esc(st.intro) + '</p><ul class="items">' + (its.length ? its.map(it => itemHTML(it, q)).join('') : '<li class="empty">Nothing here with this filter.</li>') + '</ul>' +
+        '<div class="proj' + (S.proj[st.id] ? ' done' : '') + '"><label class="chk"><input type="checkbox" data-proj="' + st.id + '"' + (S.proj[st.id] ? ' checked' : '') + ' aria-label="Stage project done"><span></span></label><div><b>Prove it: stage project</b><p>' + hl(st.project, q) + '</p></div></div></div>';
+    }
+    html += '</li>';
+  });
+  html += '</ol>';
+  $('#main').innerHTML = html;
+  const qi = $('#q'); qi.oninput = () => { S.q = qi.value; const pos = qi.selectionStart; viewRoad(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
+  $$('[data-filter]').forEach(b => b.onclick = () => { S.settings.filter = b.dataset.filter; save(); viewRoad(); });
+  $('#openall').onclick = () => { const all = ROADMAP.every(s => S.open[s.id]); ROADMAP.forEach(s => S.open[s.id] = !all); save(); viewRoad(); };
+  $$('[data-stage]').forEach(b => b.onclick = () => { S.open[b.dataset.stage] = !S.open[b.dataset.stage]; save(); viewRoad(); });
+  $$('[data-tog]').forEach(b => b.onclick = () => { S.open[b.dataset.tog] = !S.open[b.dataset.tog]; save(); viewRoad(); });
+  $$('[data-tick]').forEach(c => c.onchange = () => { setDone(c.dataset.tick, c.checked); if (c.checked) celebrate(c.dataset.tick); viewRoad(); header(); });
+  $$('[data-proj]').forEach(c => c.onchange = () => { if (c.checked) S.proj[c.dataset.proj] = Date.now(); else delete S.proj[c.dataset.proj]; save(); if (c.checked) toast('Stage project done. Well earned.'); viewRoad(); header(); });
+  $$('[data-note]').forEach(t => t.oninput = () => { const v = t.value.trim(); if (v) S.notes[t.dataset.note] = t.value; else delete S.notes[t.dataset.note]; save(); });
+  $$('[data-jump]').forEach(b => b.onclick = () => jumpTo(b.dataset.jump));
+  $$('[data-go]').forEach(a => a.onclick = (e) => { e.preventDefault(); show(a.dataset.go); });
+}
+function celebrate(id) {
+  const it = BYID[id], st = ROADMAP[it.si];
+  if (stageItems(st).every(i => S.done[i.id])) toast('Stage ' + (it.si + 1) + ' skills all ticked: ' + st.t + '. Try its project next.');
+  else toast('Ticked: ' + it.t);
+}
+function jumpTo(id) {
+  const it = BYID[id]; S.tab = 'road'; S.open[it.stage] = true; S.open[id] = true; S.q = ''; S.settings.filter = 'all'; save(); render();
+  const el = document.querySelector('[data-id="' + id + '"]'); if (el) el.scrollIntoView({ block: 'center' });
+}
+// ---------- 3D map ----------
+function viewMap() {
+  $('#main').innerHTML = '<section class="mapwrap"><canvas id="cv3d" aria-label="3D map of the roadmap"></canvas><div class="maphint">Drag to turn · pinch or scroll to zoom · double tap to reset · tap a beacon</div><div id="mapcard" class="mapcard"></div></section>';
+  const card = (i) => {
+    const el = $('#mapcard'); if (i < 0) { el.innerHTML = '<p>Each beacon is a stage. It fills with colour as you tick its skills, and the path turns gold once a stage and its project are done. The flag at the summit is the frontier.</p>'; return; }
+    const st = ROADMAP[i], its = stageItems(st), dn = its.filter(x => S.done[x.id]).length, nx = its.find(x => !S.done[x.id]);
+    el.innerHTML = '<h3 style="--c:' + st.c + '"><span class="num">' + (i + 1) + '</span>' + esc(st.t) + '</h3><p>' + dn + ' of ' + its.length + ' skills ticked' + (S.proj[st.id] ? ', project done' : '') + '.' + (nx ? ' Next: ' + esc(nx.t) + '.' : '') + '</p><button class="btn" id="openst">Open this stage</button>';
+    $('#openst').onclick = () => { S.open[st.id] = true; S.tab = 'road'; save(); render(); const e = document.getElementById('st-' + st.id); if (e) e.scrollIntoView({ block: 'start' }); };
+  };
+  card(MAP.sel); mapAttach($('#cv3d'), card);
+}
+// ---------- Reality check ----------
+function num(id, def) { const v = parseFloat(($('#' + id) || {}).value); return isFinite(v) ? v : def; }
+const MODELS = [
+  { t: 'gpt-oss-20b (21 B, 3.6 B active)', tot: 21, act: 3.6, bits: 4.25, L: 24, kvh: 8, hd: 64 },
+  { t: 'gpt-oss-120b (117 B, 5.1 B active)', tot: 117, act: 5.1, bits: 4.25, L: 36, kvh: 8, hd: 64 },
+  { t: 'Llama 3.1 8B', tot: 8, act: 8, bits: 4.5, L: 32, kvh: 8, hd: 128 },
+  { t: 'Llama 3.1 70B', tot: 70.6, act: 70.6, bits: 4.5, L: 80, kvh: 8, hd: 128 },
+  { t: 'DeepSeek-V3 (671 B, 37 B active)', tot: 671, act: 37, bits: 4.5, L: 61, kvh: 1, hd: 288 },
+  { t: 'Llama 3.1 405B', tot: 405, act: 405, bits: 4.5, L: 126, kvh: 8, hd: 128 }
+];
+function viewReal() {
+  const c = S.calc;
+  let html = '<section class="card verdict"><h2>The honest answer</h2><p>' + esc(VERDICT) + '</p></section>' +
+    '<h2 class="sec">Three ways to get there</h2><div class="routes">' + ROUTES.map(r => '<div class="card route"><h3>' + esc(r.t) + '</h3><p class="rv">' + esc(r.v) + '</p><p>' + esc(r.d) + '</p></div>').join('') + '</div>' +
+    '<h2 class="sec">The numbers, with sources</h2><div class="facts">' + FACTS.map(f => '<div class="card fact"><div class="fk">' + esc(f.k) + '</div><div class="fv">' + esc(f.v) + '</div><p>' + esc(f.d) + '</p><p class="src">Source: ' + esc(f.src) + '</p></div>').join('') + '</div>' +
+    '<h2 class="sec">Home hardware you can buy now</h2><p class="sm">These are today\'s options. In a few years expect more memory and bandwidth for the money, but no single home computer will close a factor-of-millions compute gap for pretraining.</p><div class="facts">' + DEVICES.filter(d => d.id !== 'custom').map(d => '<div class="card fact"><div class="fk">' + esc(d.t) + '</div><div class="fv">' + d.mem + ' GB · ' + d.bw.toLocaleString('en-AU') + ' GB/s</div><p>' + esc(d.note) + '</p><p class="src">Source: ' + esc(d.src) + '</p></div>').join('') + '</div>' +
+    '<section class="card calc"><h2>How long would pretraining take?</h2><p class="sm">Uses the standard estimate: training compute = 6 x parameters x tokens, divided by what your hardware really delivers.</p>' +
+    '<div class="grid"><label>Model<select id="crun">' + RUNS.map(r => '<option value="' + r.id + '"' + ((c.run || 'onebn') === r.id ? ' selected' : '') + '>' + esc(r.t) + '</option>').join('') + '</select></label>' +
+    '<label>Parameters (billions, active)<input id="cp" type="number" min="0.01" step="any"></label><label>Training tokens (billions)<input id="cn" type="number" min="0.01" step="any"></label>' +
+    '<label>Hardware<select id="cdev">' + DEVICES.map(d => '<option value="' + d.id + '"' + ((c.dev || 'r5090') === d.id ? ' selected' : '') + '>' + esc(d.t) + '</option>').join('') + '</select></label>' +
+    '<label>How many of them<input id="cgn" type="number" min="1" step="1" value="' + (c.gn || 1) + '"></label><label>BF16 TFLOPS each<input id="ctf" type="number" min="0.1" step="any"></label>' +
+    '<label>Utilisation (MFU, %)<input id="cu" type="number" min="1" max="80" step="1" value="' + (c.u || 40) + '"></label><label>Watts each<input id="cw" type="number" min="1" step="1"></label>' +
+    '<label>Electricity (A$ per kWh)<input id="ct" type="number" min="0" step="0.01" value="' + (c.t != null ? c.t : 0.33) + '"></label></div><div id="cout" class="out"></div>' +
+    '<p class="sm">Utilisation of 35 to 45% is typical of well-tuned runs (Llama 3 reached 38 to 43%). The electricity price is a starting guess; type your own tariff. Watts include 30% extra for the rest of the computer.</p></section>' +
+    '<section class="card calc"><h2>Can my computer run it?</h2><p class="sm">Memory needed = weights + KV cache for your context; speed is roughly memory bandwidth divided by the bytes read per token. Rough figures only.</p>' +
+    '<div class="grid"><label>Model<select id="rm">' + MODELS.map((m, i) => '<option value="' + i + '"' + ((c.rm || 0) == i ? ' selected' : '') + '>' + esc(m.t) + '</option>').join('') + '</select></label>' +
+    '<label>Bits per weight<select id="rb">' + [16, 8, 6, 4.5, 4.25, 3, 2, 1.58].map(b => '<option value="' + b + '">' + b + (b === 1.58 ? ' (ternary)' : '') + '</option>').join('') + '</select></label>' +
+    '<label>Context (thousand tokens)<input id="rc" type="number" min="1" step="1" value="' + (c.rc || 32) + '"></label>' +
+    '<label>Hardware<select id="rdev">' + DEVICES.map(d => '<option value="' + d.id + '"' + ((c.rdev || 'r5090') === d.id ? ' selected' : '') + '>' + esc(d.t) + '</option>').join('') + '</select></label>' +
+    '<label>Memory (GB)<input id="rmem" type="number" min="1" step="any"></label><label>Bandwidth (GB/s)<input id="rbw" type="number" min="1" step="any"></label></div><div id="rout" class="out"></div></section>';
+  $('#main').innerHTML = html;
+  const fillRun = () => { const r = RUNS.find(x => x.id === $('#crun').value); if (r.id !== 'mine' || c.p == null) { $('#cp').value = r.id === 'mine' ? (c.p || r.p) : r.p; $('#cn').value = r.id === 'mine' ? (c.n || r.n) : r.n; } else { $('#cp').value = c.p; $('#cn').value = c.n; } };
+  const fillDev = (sel, tf, w, mem, bw) => { const d = DEVICES.find(x => x.id === $(sel).value); if (tf) { $(tf).value = d.id === 'custom' && c.tf ? c.tf : d.tf; $(w).value = d.id === 'custom' && c.w ? c.w : d.w; } if (mem) { $(mem).value = d.id === 'custom' && c.rmem ? c.rmem : d.mem; $(bw).value = d.id === 'custom' && c.rbw ? c.rbw : d.bw; } };
+  const calc1 = () => {
+    const P = num('cp', 1), N = num('cn', 20), e = trainEstimate(P, N, num('ctf', 100), Math.max(1, Math.round(num('cgn', 1))), num('cu', 40) / 100, num('cw', 400), num('ct', 0.33));
+    Object.assign(c, { run: $('#crun').value, dev: $('#cdev').value, gn: num('cgn', 1), u: num('cu', 40), t: num('ct', 0.33) });
+    if ($('#crun').value === 'mine') { c.p = P; c.n = N; } if ($('#cdev').value === 'custom') { c.tf = num('ctf', 100); c.w = num('cw', 400); } save();
+    const ratio = e.flop / 3.8e25;
+    $('#cout').innerHTML = '<div class="big">' + esc(humanTime(e.sec)) + '</div><p>Compute: <b>' + sci(e.flop) + ' FLOP</b> (' + (ratio >= 0.01 ? (ratio * 100).toFixed(ratio < 1 ? 1 : 0) + '%' : '1 in ' + sci(1 / ratio)) + ' of Llama 3.1 405B\'s pretraining).</p><p>Electricity: about <b>' + sci(e.kwh) + ' kWh</b>, roughly <b>A$' + sci(e.cost) + '</b> at your tariff.</p>' +
+      (e.sec > 86400 * 365 * 3 ? '<p class="warn">Longer than a few years on this hardware. Rent a cluster (Route 2) or start from open weights (Route 3).</p>' : e.sec < 86400 * 60 ? '<p class="good">Doable at home. A great learning run.</p>' : '');
+  };
+  const calc2 = () => {
+    const m = MODELS[+$('#rm').value], bits = +$('#rb').value, r = runEstimate(m.tot, m.act, bits, num('rc', 32), m.L, m.kvh, m.hd, num('rmem', 32), num('rbw', 1000));
+    Object.assign(c, { rm: +$('#rm').value, rb: bits, rc: num('rc', 32), rdev: $('#rdev').value }); if ($('#rdev').value === 'custom') { c.rmem = num('rmem', 48); c.rbw = num('rbw', 500); } save();
+    $('#rout').innerHTML = '<div class="big ' + (r.fits ? 'good' : 'warn') + '">' + (r.fits ? 'Fits: up to about ' + Math.round(r.tps) + ' tokens a second' : 'Does not fit in ' + num('rmem', 32) + ' GB') + '</div><p>Weights <b>' + r.weights.toFixed(1) + ' GB</b> + KV cache <b>' + r.kv.toFixed(1) + ' GB</b> + about 1 GB working memory = <b>' + r.need.toFixed(1) + ' GB</b> needed.</p>' +
+      (r.fits ? '' : '<p>Try fewer bits per weight, a shorter context, a smaller model, or hardware with more memory. Some engines can also keep part of a model in normal RAM, at much lower speed.</p>');
+  };
+  $('#rb').value = String(c.rb || 4.5);
+  fillRun(); fillDev('#cdev', '#ctf', '#cw'); fillDev('#rdev', null, null, '#rmem', '#rbw');
+  $('#crun').onchange = () => { fillRun(); calc1(); }; $('#cdev').onchange = () => { fillDev('#cdev', '#ctf', '#cw'); calc1(); };
+  ['#cp', '#cn', '#cgn', '#ctf', '#cu', '#cw', '#ct'].forEach(s => $(s).oninput = calc1);
+  $('#rdev').onchange = () => { fillDev('#rdev', null, null, '#rmem', '#rbw'); calc2(); };
+  ['#rm', '#rb'].forEach(s => $(s).onchange = calc2); ['#rc', '#rmem', '#rbw'].forEach(s => $(s).oninput = calc2);
+  calc1(); calc2();
+}
+// ---------- Progress ----------
+function viewProg() {
+  const h = hours(), left = h.tot - h.done, hpw = Math.max(1, S.settings.hpw || 10), weeks = left / hpw;
+  const fin = new Date(Date.now() + weeks * 7 * 86400000);
+  const days = {}; S.log.forEach(([t, id]) => { const d = new Date(t).toISOString().slice(0, 10); days[d] = (days[d] || 0) + (id[0] === '-' ? -1 : 1); });
+  const cut = Date.now() - 83 * 86400000; let cells = '';
+  for (let i = 0; i < 84; i++) { const d = new Date(cut + i * 86400000).toISOString().slice(0, 10), n = Math.max(0, days[d] || 0); cells += '<i class="l' + Math.min(4, n) + '" title="' + d + ': ' + n + '"></i>'; }
+  let html = '<section class="card"><h2>Your progress</h2><div class="kpis"><div><b>' + Math.round(overallProgress() * 100) + '%</b><span>of the roadmap</span></div><div><b>' + h.done.toLocaleString('en-AU') + '</b><span>hours of ' + h.tot.toLocaleString('en-AU') + '</span></div><div><b>' + ROADMAP.filter(s => S.proj[s.id]).length + '</b><span>of ' + ROADMAP.length + ' projects</span></div></div>' +
+    '<p>At <input id="hpw" type="number" min="1" max="80" value="' + hpw + '"> hours a week, the rest takes about <b>' + (weeks / 52.18).toFixed(1) + ' years</b>' + (left > 0 ? ', finishing around <b>' + fin.toLocaleDateString('en-AU', { month: 'long', year: 'numeric' }) + '</b>' : '') + '. Hours are rough guesses for study plus practice.</p>' +
+    '<h3>Last 12 weeks</h3><div class="heat">' + cells + '</div></section><section class="card"><h3>By stage</h3><ul class="pstages">' +
+    ROADMAP.map((st, i) => { const p = stageProgress(st); return '<li style="--c:' + st.c + '"><button data-open="' + st.id + '"><span class="num">' + (i + 1) + '</span><span class="pt">' + esc(st.t) + '</span><span class="bar"><i style="width:' + (p * 100).toFixed(1) + '%"></i></span><span class="pp">' + Math.round(p * 100) + '%</span></button></li>'; }).join('') + '</ul></section>' +
+    '<section class="card"><h3>Keep a copy of your progress</h3><p class="sm">Progress is saved on this device. Save a copy to move it to another device or keep it safe, and load it back here.</p><button class="btn" id="exp">Save progress file</button> <label class="btn ghost">Load progress file<input type="file" id="imp" accept=".json,application/json" hidden></label></section>';
+  $('#main').innerHTML = html;
+  $('#hpw').onchange = () => { S.settings.hpw = Math.max(1, Math.min(80, parseInt($('#hpw').value) || 10)); save(); viewProg(); };
+  $$('[data-open]').forEach(b => b.onclick = () => { S.open[b.dataset.open] = true; S.tab = 'road'; save(); render(); const e = document.getElementById('st-' + b.dataset.open); if (e) e.scrollIntoView({ block: 'start' }); });
+  $('#exp').onclick = exportProgress; $('#imp').onchange = (e) => importProgress(e.target.files[0]);
+}
+function saveBlob(name, blob) {
+  if (window.BitScribeApp && BitScribeApp.saveFile) {
+    const fr = new FileReader(); fr.onload = () => { const b64 = String(fr.result).split(',')[1]; window.__bsSaved = (ok) => toast(ok ? 'Saved ' + name : 'Not saved'); BitScribeApp.saveFile(name, blob.type || 'application/octet-stream', b64); }; fr.readAsDataURL(blob); return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('Saved ' + name);
+}
+function exportProgress() { const d = new Date().toISOString().slice(0, 10); saveBlob('scalar-to-frontier-progress-' + d + '.json', new Blob([JSON.stringify({ app: 'Scalar to Frontier', version: APP_VERSION, saved: new Date().toISOString(), state: Object.assign({}, S, { q: '' }) }, null, 1)], { type: 'application/json' })); }
+function importProgress(file) {
+  if (!file) return; const fr = new FileReader();
+  fr.onload = () => { try { const j = JSON.parse(fr.result); const st = j.state || j; if (st.v !== 1 || typeof st.done !== 'object') throw 0; const f = fresh(), th = S.settings.theme; S = Object.assign(f, st, { settings: Object.assign(f.settings, st.settings || {}, { theme: th }) }); save(); applyLook(); toast('Progress loaded'); render(); } catch (e) { toast('That file is not a Scalar to Frontier progress file'); } };
+  fr.readAsText(file);
+}
+// ---------- Settings ----------
+function viewSet() {
+  $('#main').innerHTML = '<section class="card"><h2>Settings</h2><p><label class="tog"><input type="checkbox" id="sdark"' + (S.settings.theme === 'dark' ? ' checked' : '') + '> Dark screen</label></p>' +
+    '<p><label class="tog"><input type="checkbox" id="sdeep"' + (S.settings.deep ? ' checked' : '') + '> Show optional depth topics (marked optional)</label></p>' +
+    '<p><button class="btn danger" id="reset">Clear all progress</button></p></section>' +
+    '<section class="card"><h2>About</h2><p>Scalar to Frontier ' + APP_VERSION + '. A roadmap of everything to learn, in order, to one day build a private AI that matches today\'s Claude on a home computer: ' + ROADMAP.length + ' stages, ' + ALL.length + ' skills (' + ALL.filter(i => i.deep).length + ' optional), and a project for every stage. Facts in Reality check were checked on ' + esc(CHECKED) + '. Works offline. Your progress stays on this device.</p>' +
+    '<p class="sm">Resource names are pointers to well-known books, courses, papers and tools; search for them by name. Hours are rough estimates.</p></section>';
+  $('#sdark').onchange = (e) => { S.settings.theme = e.target.checked ? 'dark' : 'light'; save(); applyLook(); };
+  $('#sdeep').onchange = (e) => { S.settings.deep = e.target.checked; save(); header(); };
+  $('#reset').onclick = () => { if (confirm('Clear every tick, project and note? This cannot be undone. You can save a progress file first in Progress.')) { const th = S.settings.theme; S = fresh(); S.settings.theme = th; S.tab = 'set'; save(); toast('Progress cleared'); render(); } };
+}
+function boot() {
+  applyLook();
+  $$('#tabs button').forEach(b => b.onclick = () => show(b.dataset.tab));
+  $('#logo').onclick = () => show('road');
+  $('#btn-theme').onclick = () => { S.settings.theme = S.settings.theme === 'dark' ? 'light' : 'dark'; save(); applyLook(); };
+  $('#btn-full').onclick = () => { const d = document; try { if (window.BitScribeApp && BitScribeApp.setFullscreen) { window.__full = !window.__full; BitScribeApp.setFullscreen(window.__full); return; } } catch (e) { } if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => { }); };
+  window.__bsBack = () => { if (S.tab !== 'road') { show('road'); return true; } return false; };
+  if (!({ road: 1, map: 1, real: 1, prog: 1, set: 1 })[S.tab]) S.tab = 'road';
+  render();
+}
+
+</script>
+<script>
+boot();
+</script>
+</body>
+</html>
